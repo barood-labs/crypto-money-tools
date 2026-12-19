@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADX Calculator (+DI, -DI &amp; Average Directional Index)</title><meta name="description" content="Free ADX calculator: paste highs, lows and closes to get Wilder's Average Directional Index (ADX), +DI, -DI, trend strength, directional bias and latest +DI/-DI crossover."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/adx-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="ADX Calculator (+DI, -DI &amp; Average Directional Index)"><meta property="og:description" content="Free ADX calculator: paste highs, lows and closes to get Wilder's Average Directional Index (ADX), +DI, -DI, trend strength, directional bias and latest +DI/-DI crossover."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/adx-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:130px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:72px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.d{font-size:.85em;color:#667}.toc{background:#fafbfc;border:1px solid #eee;padding:10px 16px}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"ADX Calculator (+DI, -DI and Average Directional Index)","description":"Free ADX calculator: paste highs, lows and closes to get Wilder's Average Directional Index (ADX), +DI, -DI, trend strength, directional bias and latest +DI/-DI crossover.","url":"https://barood-labs.github.io/crypto-money-tools/adx-calculator.html","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Crypto Money Tools"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@context":"https://schema.org","@type":"Question","name":"How do you calculate ADX, +DI and -DI?","acceptedAnswer":{"@type":"Answer","text":"For each bar, compute True Range (TR) and Directional Movement (+DM and -DM). Smooth TR, +DM and -DM over the chosen period (default 14) using Wilder's smoothing. Divide smoothed +DM and -DM by smoothed TR and multiply by 100 to get +DI and -DI. Compute DX = 100 × |+DI − -DI| / (+DI + -DI), then smooth DX with Wilder's moving average over the same period to get ADX."}},{"@type":"Question","name":"How many candles do I need to calculate a 14-period ADX?","acceptedAnswer":{"@type":"Answer","text":"A 14-period ADX requires at least 28 candles (2 × period): 1 bar to establish the first True Range and DM change, 14 bars for the first smoothed +DI/-DI and DX value, and 14 DX values to average into the first ADX reading."}},{"@type":"Question","name":"What ADX value means a strong trend?","acceptedAnswer":{"@type":"Answer","text":"A common rule of thumb is: below 20 signals a weak or range-bound market, 20 to 25 signals an emerging trend, 25 to 50 indicates a strong trend, 50 to 75 a very strong trend, and above 75 an extreme trend. ADX measures trend strength only, not direction."}},{"@type":"Question","name":"How do +DI and -DI show trend direction?","acceptedAnswer":{"@type":"Answer","text":"When +DI is above -DI, upward directional movement dominates (bullish bias). When -DI is above +DI, downward directional movement dominates (bearish bias). Traders often watch for +DI crossing above or below -DI while ADX is rising above 20–25."}},{"@type":"Question","name":"Does this calculator match TradingView's DMI / ADX indicator?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses Wilder's original RMA smoothing for True Range, +DM, -DM and DX, matching TradingView's built-in Directional Movement Index (ta.dmi) when DI length and ADX smoothing are set to the same period (default 14)."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>ADX Calculator (+DI, −DI &amp; Average Directional Index)</h1><p>Paste candle <b>highs</b>, <b>lows</b> and <b>closes</b> (oldest first) to compute Wilder&#39;s <b>ADX</b>, <b>+DI</b>, <b>−DI</b>, trend strength, directional bias, ADX slope and the latest +DI/−DI crossover. Runs locally in your browser with no sign-up.</p>
+<div class="tool">
+<p style="margin-top:0"><b>Paste candle data</b> (comma, space, or newline separated — oldest bar first; minimum 2 × period bars, e.g. 28 bars for 14-period ADX):</p>
+<p><label style="display:block;margin:6px 0">Highs<br><textarea id="ph">95200, 94800, 94100, 93600, 94200, 93400, 92900, 92300, 92700, 91900, 91500, 91800, 91200, 91600, 92400, 93100, 92800, 93700, 94500, 94100, 95200, 95900, 95600, 96400, 97200, 96800, 97900, 98600, 98300, 99400, 100200, 101100</textarea></label></p>
+<p><label style="display:block;margin:6px 0">Lows<br><textarea id="pl">93800, 93300, 92700, 92100, 92600, 91800, 91400, 90900, 91200, 90400, 90100, 90300, 89800, 90200, 90900, 91600, 91500, 92200, 93000, 92700, 93600, 94400, 94200, 94900, 95700, 95400, 96300, 97100, 96900, 97800, 98600, 99500</textarea></label></p>
+<p><label style="display:block;margin:6px 0">Closes<br><textarea id="pc">94300, 93700, 93100, 92500, 93300, 92200, 91800, 91400, 91900, 90800, 90600, 91100, 90300, 91200, 92000, 92700, 92200, 93300, 94000, 93500, 94800, 95400, 95000, 96000, 96800, 96300, 97500, 98100, 97800, 99000, 99800, 100700</textarea></label></p>
+<label>ADX / DI Period<br><input id="pp" type="number" min="2" max="100" value="14"></label>
+<div><button type="button" onclick="calc()">Calculate ADX</button><button type="button" class="sec" onclick="clearAll()">Clear</button></div>
+<div id="o" class="out"></div>
+</div>
+<h2>Wilder&#39;s ADX, +DI and −DI formula</h2><p>For each bar <i>i</i> (starting from bar 2): <b>True Range (TR)</b> = max(High − Low, |High − Prev Close|, |Low − Prev Close|). <b>UpMove</b> = High − Prev High; <b>DownMove</b> = Prev Low − Low. If UpMove &gt; DownMove and UpMove &gt; 0, then <b>+DM</b> = UpMove (else 0). If DownMove &gt; UpMove and DownMove &gt; 0, then <b>−DM</b> = DownMove (else 0).</p><p>Smooth TR, +DM and −DM over <i>P</i> bars with Wilder&#39;s smoothing (initial sum of the first <i>P</i> values, then <i>S<sub>i</sub> = S<sub>i−1</sub> − S<sub>i−1</sub>/P + X<sub>i</sub></i>). Then <b>+DI = 100 × (+DM<sub>s</sub> / TR<sub>s</sub>)</b>, <b>−DI = 100 × (−DM<sub>s</sub> / TR<sub>s</sub>)</b>, and <b>DX = 100 × |+DI − −DI| / (+DI + −DI)</b>. The first <b>ADX</b> is the simple average of the first <i>P</i> values of DX, and each subsequent ADX is smoothed via <b>ADX<sub>i</sub> = (ADX<sub>i−1</sub> × (P − 1) + DX<sub>i</sub>) / P</b>.</p>
+<h2>Reading ADX trend strength</h2><table><tr><th>ADX level</th><th>Typical interpretation</th></tr><tr><td>0 – 20</td><td>Weak trend or sideways range (mean-reversion tools like RSI/Bollinger often work better)</td></tr><tr><td>20 – 25</td><td>Emerging trend (watch for breakout confirmation and rising ADX slope)</td></tr><tr><td>25 – 50</td><td>Strong trend (+DI &gt; −DI = bullish trend; −DI &gt; +DI = bearish trend)</td></tr><tr><td>50 – 75</td><td>Very strong trend (momentum extended; pullbacks tend to be shallow)</td></tr><tr><td>75 – 100</td><td>Extreme trend (rare; watch for exhaustion if ADX rolls over)</td></tr></table>
+<h2>Related tools</h2><p>Pair ADX trend strength with momentum and volatility tools: <a href="atr-stop-loss-calculator.html">ATR stop loss calculator</a>, <a href="rsi-calculator.html">RSI calculator</a>, <a href="macd-calculator.html">MACD calculator</a>, <a href="moving-average-calculator.html">moving average calculator</a>, <a href="bollinger-bands-calculator.html">Bollinger Bands calculator</a>, <a href="vwap-calculator.html">VWAP calculator</a>, and size your risk in the <a href="position-size-calculator.html">position size calculator</a>.</p>
+<p class="d">Educational tool only, not financial advice. ADX is a lagging indicator derived from historical price ranges and does not predict future direction or guarantee profitable trades. Trading crypto, futures, stocks and forex carries a high risk of loss.</p><div class="cta" style="background:#f5f3ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div><div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div><h2>FAQ</h2><h3>How do you calculate ADX, +DI and −DI?</h3><p>For each bar, compute True Range (TR) and Directional Movement (+DM and −DM). Smooth TR, +DM and −DM over the chosen period (default 14) using Wilder&#39;s smoothing. Divide smoothed +DM and −DM by smoothed TR and multiply by 100 to get +DI and −DI. Compute DX = 100 × |+DI − −DI| / (+DI + −DI), then smooth DX with Wilder&#39;s moving average over the same period to get ADX.</p><h3>How many candles do I need to calculate a 14-period ADX?</h3><p>A 14-period ADX requires at least 28 candles (2 × period): 1 bar to establish the first True Range and DM change, 14 bars for the first smoothed +DI/−DI and DX value, and 14 DX values to average into the first ADX reading.</p><h3>What ADX value means a strong trend?</h3><p>A common rule of thumb is: below 20 signals a weak or range-bound market, 20 to 25 signals an emerging trend, 25 to 50 indicates a strong trend, 50 to 75 a very strong trend, and above 75 an extreme trend. ADX measures trend strength only, not direction.</p><h3>How do +DI and −DI show trend direction?</h3><p>When +DI is above −DI, upward directional movement dominates (bullish bias). When −DI is above +DI, downward directional movement dominates (bearish bias). Traders often watch for +DI crossing above or below −DI while ADX is rising above 20–25.</p><h3>Does this calculator match TradingView&#39;s DMI / ADX indicator?</h3><p>Yes. It uses Wilder&#39;s original RMA smoothing for True Range, +DM, −DM and DX, matching TradingView&#39;s built-in Directional Movement Index (ta.dmi) when DI length and ADX smoothing are set to the same period (default 14).</p></main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>
+function $(id){return document.getElementById(id)}
+function parseNums(s){var parts=s.replace(/\$/g,'').trim().split(/[\s,;]+/).filter(Boolean);var out=[];for(var i=0;i<parts.length;i++){var n=Number(parts[i]);if(!isFinite(n))return null;out.push(n)}return out}
+function adxCalc(h,l,c,p){
+  if(!h||!l||!c)return{err:'Enter valid numbers for Highs, Lows and Closes.'};
+  if(h.length!==l.length||h.length!==c.length)return{err:'Highs ('+h.length+'), Lows ('+l.length+') and Closes ('+c.length+') must have the same number of bars.'};
+  if(!Number.isInteger(p)||p<2||p>100)return{err:'Period must be a whole number between 2 and 100 (default 14).'};
+  var n=h.length,minBars=2*p;
+  if(n<minBars)return{err:'Need at least '+minBars+' bars (2 × period) to compute a '+p+'-period ADX; you entered '+n+'.'};
+  for(var i=0;i<n;i++){if(h[i]<l[i])return{err:'Bar '+(i+1)+' has High ('+h[i]+') below Low ('+l[i]+').'}}
+  var tr=new Array(n).fill(null),pdm=new Array(n).fill(null),ndm=new Array(n).fill(null);
+  for(var i=1;i<n;i++){
+    tr[i]=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));
+    var up=h[i]-h[i-1],dn=l[i-1]-l[i];
+    pdm[i]=(up>dn&&up>0)?up:0;
+    ndm[i]=(dn>up&&dn>0)?dn:0;
+  }
+  var sTR=0,sPDM=0,sNDM=0;
+  for(var i=1;i<=p;i++){sTR+=tr[i];sPDM+=pdm[i];sNDM+=ndm[i]}
+  var pdi=new Array(n).fill(null),ndi=new Array(n).fill(null),dx=new Array(n).fill(null),adx=new Array(n).fill(null);
+  for(var i=p;i<n;i++){
+    if(i>p){sTR=sTR-(sTR/p)+tr[i];sPDM=sPDM-(sPDM/p)+pdm[i];sNDM=sNDM-(sNDM/p)+ndm[i]}
+    pdi[i]=sTR===0?0:(100*sPDM/sTR);
+    ndi[i]=sTR===0?0:(100*sNDM/sTR);
+    var sumDI=pdi[i]+ndi[i];
+    dx[i]=sumDI===0?0:(100*Math.abs(pdi[i]-ndi[i])/sumDI);
+  }
+  var dxSum=0;
+  for(var i=p;i<2*p;i++)dxSum+=dx[i];
+  adx[2*p-1]=dxSum/p;
+  for(var i=2*p;i<n;i++)adx[i]=(adx[i-1]*(p-1)+dx[i])/p;
+  var last=n-1,curAdx=adx[last],prevAdx=last>2*p-1?adx[last-1]:null;
+  var curPdi=pdi[last],curNdi=ndi[last];
+  var strength=curAdx<20?'Weak / Range-bound':curAdx<25?'Emerging trend':curAdx<50?'Strong trend':curAdx<75?'Very strong trend':'Extreme trend';
+  var bias=curPdi>curNdi?'Bullish (+DI above −DI)':curNdi>curPdi?'Bearish (−DI above +DI)':'Neutral (+DI equals −DI)';
+  var slope=prevAdx===null?'First ADX bar':(curAdx>prevAdx+0.005?'Rising (trend strengthening)':curAdx<prevAdx-0.005?'Falling (trend weakening)':'Flat');
+  var lastCross=null;
+  for(var i=p+1;i<n;i++){
+    var prevDiff=pdi[i-1]-ndi[i-1],curDiff=pdi[i]-ndi[i];
+    if(prevDiff<=0&&curDiff>0)lastCross={bar:i+1,type:'Bullish (+DI crossed above −DI)'};
+    else if(prevDiff>=0&&curDiff<0)lastCross={bar:i+1,type:'Bearish (−DI crossed above +DI)'};
+  }
+  return{n:n,p:p,curAdx:curAdx,prevAdx:prevAdx,curPdi:curPdi,curNdi:curNdi,curDx:dx[last],strength:strength,bias:bias,slope:slope,lastCross:lastCross,tr:tr,pdi:pdi,ndi:ndi,dx:dx,adx:adx};
+}
+function fmt(x,d){return x===null||x===undefined?'—':x.toFixed(d===undefined?2:d)}
+function calc(){
+  var h=parseNums($('ph').value),l=parseNums($('pl').value),c=parseNums($('pc').value),p=parseInt($('pp').value,10);
+  var r=adxCalc(h,l,c,p);
+  if(r.err){$('o').innerHTML='<p style="color:#a40000"><b>'+r.err+'</b></p>';return}
+  var spread=Math.abs(r.curPdi-r.curNdi);
+  var crossTxt=r.lastCross?r.lastCross.type+' on bar '+r.lastCross.bar:'No +DI/−DI crossover in the computed window';
+  var o='<p><span class="big">ADX('+r.p+'): '+fmt(r.curAdx)+'</span> &nbsp;·&nbsp; <b>+DI:</b> '+fmt(r.curPdi)+' &nbsp;·&nbsp; <b>−DI:</b> '+fmt(r.curNdi)+' &nbsp;·&nbsp; <b>DX:</b> '+fmt(r.curDx)+'</p>';
+  o+='<ul><li><b>Trend strength:</b> '+r.strength+'</li><li><b>Directional bias:</b> '+r.bias+' (spread '+fmt(spread)+' pts)</li><li><b>ADX momentum:</b> '+r.slope+(r.prevAdx!==null?' (prev '+fmt(r.prevAdx)+')':'')+'</li><li><b>Latest DI cross:</b> '+crossTxt+'</li></ul>';
+  var start=Math.max(0,r.n-10);
+  o+='<h3>Last '+(r.n-start)+' bars</h3><table><tr><th>Bar</th><th>High</th><th>Low</th><th>Close</th><th>TR</th><th>+DI</th><th>−DI</th><th>DX</th><th>ADX</th></tr>';
+  for(var i=start;i<r.n;i++){
+    o+='<tr><td>'+(i+1)+'</td><td>'+h[i]+'</td><td>'+l[i]+'</td><td>'+c[i]+'</td><td>'+fmt(r.tr[i])+'</td><td>'+fmt(r.pdi[i])+'</td><td>'+fmt(r.ndi[i])+'</td><td>'+fmt(r.dx[i])+'</td><td><b>'+fmt(r.adx[i])+'</b></td></tr>';
+  }
+  o+='</table><p class="d">Bars are read oldest first, newest last. Uses Wilder&#39;s RMA smoothing for TR, +DM, −DM and DX, matching TradingView&#39;s built-in DMI / ADX indicator.</p>';
+  $('o').innerHTML=o;
+}
+function clearAll(){$('ph').value='';$('pl').value='';$('pc').value='';$('o').innerHTML=''}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
