@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ichimoku Cloud Calculator (Tenkan, Kijun, Senkou Spans &amp; Kumo)</title><meta name="description" content="Free Ichimoku Cloud calculator: paste highs, lows and closes to compute TradingView-compatible Tenkan-sen, Kijun-sen, Senkou Span A and B (current &amp; projected Kumo), Chikou Span and latest TK cross."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/ichimoku-cloud-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Ichimoku Cloud Calculator (Tenkan, Kijun, Senkou Spans &amp; Kumo)"><meta property="og:description" content="Free Ichimoku Cloud calculator: paste highs, lows and closes to compute TradingView-compatible Tenkan-sen, Kijun-sen, Senkou Span A and B (current &amp; projected Kumo), Chikou Span and latest TK cross."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/ichimoku-cloud-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:110px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.d{font-size:.85em;color:#667}.toc{background:#fafbfc;border:1px solid #eee;padding:10px 16px}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Ichimoku Cloud Calculator (Tenkan, Kijun, Senkou Spans and Kumo)","description":"Free Ichimoku Cloud calculator: paste highs, lows and closes to compute TradingView-compatible Tenkan-sen, Kijun-sen, Senkou Span A and B (current and projected Kumo), Chikou Span and latest TK cross.","url":"https://barood-labs.github.io/crypto-money-tools/ichimoku-cloud-calculator.html","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Crypto Money Tools"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@context":"https://schema.org","@type":"Question","name":"How is the Ichimoku Cloud calculated?","acceptedAnswer":{"@type":"Answer","text":"Each core Ichimoku line is a Donchian midpoint: (Highest High + Lowest Low) / 2 over its lookback window. Tenkan-sen (Conversion Line) uses 9 periods, Kijun-sen (Base Line) uses 26 periods, Senkou Span A is the average of Tenkan-sen and Kijun-sen shifted forward by displacement − 1 bars (25 bars on TradingView for displacement 26), Senkou Span B is the 52-period Donchian midpoint shifted forward the same distance, and Chikou Span is the current close plotted back by the same displacement."}},{"@context":"https://schema.org","@type":"Question","name":"What are standard vs crypto Ichimoku settings?","acceptedAnswer":{"@type":"Answer","text":"Traditional Ichimoku uses (9, 26, 52, 26), originally based on 6-day Japanese trading weeks. Because crypto trades 24/7, some traders also use doubled settings such as (20, 60, 120, 30) or faster swing settings like (7, 22, 44, 22)."}},{"@context":"https://schema.org","@type":"Question","name":"How many candles do I need for the current Ichimoku Cloud?","acceptedAnswer":{"@type":"Answer","text":"To compute the projected future cloud you need at least Span B bars (52 with standard settings). To also see the current cloud directly above or below today's candle, you need Span B + Displacement − 1 bars (77 bars with 9, 26, 52, 26)."}},{"@context":"https://schema.org","@type":"Question","name":"Does this calculator match TradingView's built-in Ichimoku Cloud indicator?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses the exact Donchian midpoint formulas and TradingView's inclusive displacement offset (displacement − 1, so displacement 26 shifts Senkou Span A and B 25 bars forward and Chikou Span 25 bars back)."}},{"@context":"https://schema.org","@type":"Question","name":"What is a bullish vs bearish Kumo (Cloud) and TK cross?","acceptedAnswer":{"@type":"Answer","text":"The Cloud (Kumo) is bullish when Senkou Span A is above Senkou Span B and bearish when Span A is below Span B. A bullish TK cross happens when Tenkan-sen crosses above Kijun-sen; traders often check whether the cross occurred above, inside or below the Cloud."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<h1>Ichimoku Cloud Calculator (Tenkan, Kijun, Senkou Spans &amp; Kumo)</h1>
+<p>Paste <b>High, Low, Close</b> candles (one per line, oldest first) to calculate TradingView-compatible <b>Tenkan-sen</b> (Conversion Line), <b>Kijun-sen</b> (Base Line), <b>Senkou Span A &amp; B</b> (both the current Cloud at today's bar and the future projected Cloud), <b>Chikou Span</b> comparison, Cloud thickness, and the latest <b>TK crossover</b>. Runs 100% in your browser.</p>
+<div class="tool">
+<div>
+<label>Tenkan (Conversion)<br><input id="tp" type="number" min="2" max="200" value="9"></label>
+<label>Kijun (Base)<br><input id="kp" type="number" min="2" max="300" value="26"></label>
+<label>Span B (Leading 2)<br><input id="bp" type="number" min="2" max="500" value="52"></label>
+<label>Displacement<br><input id="dp" type="number" min="1" max="200" value="26"></label>
+</div>
+<p style="margin:8px 0 4px"><b>Candles</b> <span class="d">(one per line: <code>high, low, close</code> — oldest first; need at least Span B bars for projected cloud, or Span B + Displacement − 1 bars for current cloud)</span></p>
+<textarea id="hlc">93400,91200,92100
+92600,90500,91000
+91500,89600,90200
+90800,88800,89400
+90100,88200,89700
+90900,89100,90400
+91200,89500,89900
+90500,88700,89100
+89800,87900,88500
+89300,87600,88900
+90200,88400,89800
+91100,89200,90700
+91800,90000,91200
+92200,90400,90900
+91600,89800,90300
+91000,89400,90600
+91900,90100,91500
+92600,90800,92100
+93100,91400,92500
+92900,91100,91700
+92400,90600,91200
+91900,90200,90800
+91600,89900,91100
+92300,90700,91900
+93000,91300,92600
+93800,92000,93200
+94400,92500,93900
+94900,93100,94200
+94600,92800,93400
+93900,92100,92700
+93400,91700,92200
+92900,91300,92500
+93600,91900,93100
+94200,92400,93700
+94800,93000,94300
+95300,93500,94800
+95600,93900,94400
+94900,93200,93800
+94300,92600,93100
+93800,92100,92800
+93300,91500,92100
+92700,90900,91400
+92100,90400,91000
+91800,90100,91300
+92400,90800,92000
+93100,91500,92700
+93900,92200,93400
+94500,92800,94000
+95100,93400,94600
+95700,94000,95200
+96200,94500,95800
+96600,94900,95400
+95900,94200,94700
+95200,93600,94100
+94600,93000,93700
+94200,92700,93300
+93900,92400,93500
+94400,92900,94000
+94900,93400,94500
+95400,93800,95000
+96000,94300,95600
+96500,94800,96100
+97100,95400,96700
+97600,95900,97200
+98200,96500,97800
+98800,97000,98300
+99300,97500,98800
+99700,98000,99100
+99500,97800,98500
+99100,97400,98900
+99800,98200,99400
+100400,98700,100000
+101000,99300,100600
+101600,99900,101100
+102100,100400,101600
+102700,100900,102200
+103200,101400,102700
+103600,101800,102400
+103400,101600,103000
+104100,102200,103600</textarea>
+<div>
+<button id="calcBtn" onclick="calcIchi()">Calculate Ichimoku</button>
+<button class="sec" onclick="setPreset(9,26,52,26)">Standard (9,26,52,26)</button>
+<button class="sec" onclick="setPreset(7,22,44,22)">Fast (7,22,44,22)</button>
+<button class="sec" onclick="setPreset(20,60,120,30)">Crypto (20,60,120,30)</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+<script>
+function donchian(arr, len, idx){
+  if(idx < len - 1) return null;
+  var hi = -Infinity, lo = Infinity;
+  for(var j = idx - len + 1; j <= idx; j++){
+    if(arr[j][0] > hi) hi = arr[j][0];
+    if(arr[j][1] < lo) lo = arr[j][1];
+  }
+  return (hi + lo) / 2;
+}
+function parseHLC(txt){
+  var rows = txt.trim().split(/\r?\n/), out = [];
+  for(var i = 0; i < rows.length; i++){
+    var line = rows[i].trim();
+    if(!line || /^#/.test(line)) continue;
+    var parts = line.split(/[\s,;\t]+/).filter(Boolean).map(function(x){ return parseFloat(x.replace(/[^0-9.\-]/g,'')); });
+    if(parts.length < 3 || parts.some(isNaN)) continue;
+    var h = parts[0], l = parts[1], c = parts[2];
+    if(h < l){ var t = h; h = l; l = t; }
+    out.push([h, l, c]);
+  }
+  return out;
+}
+function fmt(x){ return x === null ? '—' : x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function pct(a, b){ if(!b) return '0.00%'; var p = ((a - b) / b) * 100; return (p >= 0 ? '+' : '') + p.toFixed(2) + '%'; }
+function setPreset(t,k,b,d){
+  document.getElementById('tp').value = t;
+  document.getElementById('kp').value = k;
+  document.getElementById('bp').value = b;
+  document.getElementById('dp').value = d;
+  calcIchi();
+}
+function calcIchi(){
+  var tP = parseInt(document.getElementById('tp').value, 10) || 9;
+  var kP = parseInt(document.getElementById('kp').value, 10) || 26;
+  var bP = parseInt(document.getElementById('bp').value, 10) || 52;
+  var dP = parseInt(document.getElementById('dp').value, 10) || 26;
+  var data = parseHLC(document.getElementById('hlc').value);
+  var out = document.getElementById('out');
+  var minNeed = Math.max(tP, kP, bP);
+  if(tP < 2 || kP < 2 || bP < 2 || dP < 1){
+    out.innerHTML = '<p style="color:#b00020"><b>Invalid parameters:</b> periods must be at least 2 and displacement at least 1.</p>';
+    return;
+  }
+  if(data.length < minNeed){
+    out.innerHTML = '<p style="color:#b00020"><b>Need more candles:</b> parsed ' + data.length + ' valid H,L,C rows, but these settings (' + tP + ',' + kP + ',' + bP + ',' + dP + ') require at least ' + minNeed + ' candles (and ' + (bP + dP - 1) + ' candles to compute the shifted Current Cloud at the latest bar).</p>';
+    return;
+  }
+  var n = data.length, last = n - 1, shift = dP - 1, cloudSrc = last - shift;
+  var tenkan = [], kijun = [], rawA = [], rawB = [];
+  for(var i = 0; i < n; i++){
+    var tk = donchian(data, tP, i);
+    var kj = donchian(data, kP, i);
+    tenkan.push(tk);
+    kijun.push(kj);
+    rawA.push(tk !== null && kj !== null ? (tk + kj) / 2 : null);
+    rawB.push(donchian(data, bP, i));
+  }
+  var close = data[last][2], tkNow = tenkan[last], kjNow = kijun[last];
+  var futA = rawA[last], futB = rawB[last];
+  var curA = cloudSrc >= 0 ? rawA[cloudSrc] : null;
+  var curB = cloudSrc >= 0 ? rawB[cloudSrc] : null;
+  var chikouRef = cloudSrc >= 0 ? data[cloudSrc][2] : null;
+  var lastCross = null;
+  for(var j = 1; j < n; j++){
+    if(tenkan[j-1] !== null && kijun[j-1] !== null && tenkan[j] !== null && kijun[j] !== null){
+      if(tenkan[j-1] <= kijun[j-1] && tenkan[j] > kijun[j]) lastCross = {bar: j + 1, type: 'Bullish TK cross', price: data[j][2]};
+      else if(tenkan[j-1] >= kijun[j-1] && tenkan[j] < kijun[j]) lastCross = {bar: j + 1, type: 'Bearish TK cross', price: data[j][2]};
+    }
+  }
+  var posLabel = 'Not enough bars for shifted Current Cloud (need ' + (bP + shift) + ' bars)';
+  var curBias = '—', curThick = '—';
+  if(curA !== null && curB !== null){
+    var top = Math.max(curA, curB), bot = Math.min(curA, curB);
+    curBias = curA > curB ? 'Bullish Kumo (Span A > Span B)' : (curA < curB ? 'Bearish Kumo (Span A < Span B)' : 'Flat Kumo');
+    curThick = fmt(top - bot) + ' (' + (((top - bot) / close) * 100).toFixed(2) + '% of close)';
+    if(close > top) posLabel = 'Above Cloud (Bullish — ' + pct(close, top) + ' above top)';
+    else if(close < bot) posLabel = 'Below Cloud (Bearish — ' + pct(close, bot) + ' below bottom)';
+    else posLabel = 'Inside Cloud (Neutral / Consolidation)';
+  }
+  var futBias = futA > futB ? 'Bullish Kumo' : (futA < futB ? 'Bearish Kumo' : 'Flat Kumo');
+  var futThick = fmt(Math.abs(futA - futB)) + ' (' + ((Math.abs(futA - futB) / close) * 100).toFixed(2) + '% of close)';
+  var chikouTxt = chikouRef !== null ? (fmt(close) + ' vs ' + fmt(chikouRef) + ' (' + pct(close, chikouRef) + ' — ' + (close > chikouRef ? 'Bullish' : close < chikouRef ? 'Bearish' : 'Flat') + ')') : 'Need at least ' + (shift + 1) + ' bars';
+  var tkBias = tkNow > kjNow ? 'Bullish (Tenkan > Kijun)' : (tkNow < kjNow ? 'Bearish (Tenkan < Kijun)' : 'Neutral');
+  var crossTxt = lastCross ? (lastCross.type + ' on bar ' + lastCross.bar + ' (Close ' + fmt(lastCross.price) + ')') : 'None in window';
+  var html = '<p class="big">Cloud Status: ' + posLabel + '</p>';
+  html += '<table><tr><th>Component</th><th>Value</th><th>Signal / Notes</th></tr>';
+  html += '<tr><td>Latest Close (Bar ' + n + ')</td><td><b>' + fmt(close) + '</b></td><td>' + n + ' candles (' + tP + ', ' + kP + ', ' + bP + ', ' + dP + ')</td></tr>';
+  html += '<tr><td>Tenkan-sen (Conversion, ' + tP + ')</td><td>' + fmt(tkNow) + '</td><td>Close ' + pct(close, tkNow) + ' vs Tenkan</td></tr>';
+  html += '<tr><td>Kijun-sen (Base, ' + kP + ')</td><td>' + fmt(kjNow) + '</td><td>Close ' + pct(close, kjNow) + ' vs Kijun · ' + tkBias + '</td></tr>';
+  html += '<tr><td>Current Cloud (Senkou A / B)</td><td>' + fmt(curA) + ' / ' + fmt(curB) + '</td><td>' + curBias + ' · Thickness ' + curThick + '</td></tr>';
+  html += '<tr><td>Projected Cloud (+' + shift + ' bars)</td><td>' + fmt(futA) + ' / ' + fmt(futB) + '</td><td>' + futBias + ' · Thickness ' + futThick + '</td></tr>';
+  html += '<tr><td>Chikou Span (Lagging, −' + shift + ' bars)</td><td>' + fmt(close) + '</td><td>' + chikouTxt + '</td></tr>';
+  html += '<tr><td>Latest TK Crossover</td><td>' + (lastCross ? 'Bar ' + lastCross.bar : '—') + '</td><td>' + crossTxt + '</td></tr>';
+  html += '</table>';
+  out.innerHTML = html;
+}
+if(typeof document !== 'undefined') calcIchi();
+</script>
+<h2>How the Ichimoku Cloud formula works</h2>
+<p>Every core Ichimoku line is a <b>Donchian midpoint</b> — the average of the highest high and lowest low over its lookback period — rather than a standard moving average:</p>
+<table><tr><th>Line</th><th>Formula</th><th>Standard (9,26,52,26)</th><th>Crypto (20,60,120,30)</th></tr>
+<tr><td><b>Tenkan-sen</b> (Conversion)</td><td>(Highest High + Lowest Low) / 2</td><td>9 periods</td><td>20 periods</td></tr>
+<tr><td><b>Kijun-sen</b> (Base)</td><td>(Highest High + Lowest Low) / 2</td><td>26 periods</td><td>60 periods</td></tr>
+<tr><td><b>Senkou Span A</b> (Leading A)</td><td>(Tenkan-sen + Kijun-sen) / 2, shifted forward</td><td>+25 bars (disp 26)</td><td>+29 bars (disp 30)</td></tr>
+<tr><td><b>Senkou Span B</b> (Leading B)</td><td>(Highest High + Lowest Low) / 2, shifted forward</td><td>52 periods, +25 bars</td><td>120 periods, +29 bars</td></tr>
+<tr><td><b>Chikou Span</b> (Lagging)</td><td>Current Close, shifted backward</td><td>−25 bars (disp 26)</td><td>−29 bars (disp 30)</td></tr></table>
+<h2>Related tools</h2><p>Pair Ichimoku Cloud with trend and momentum indicators: <a href="supertrend-calculator.html">Supertrend calculator</a>, <a href="adx-calculator.html">ADX calculator</a>, <a href="vwap-calculator.html">VWAP calculator</a>, <a href="moving-average-calculator.html">Moving Average calculator</a>, <a href="macd-calculator.html">MACD calculator</a>, <a href="rsi-calculator.html">RSI calculator</a>, and size every trade in the <a href="position-size-calculator.html">position size calculator</a>.</p>
+<p class="d">Educational tool only, not financial advice. Ichimoku Cloud is a lagging trend-following system built from historical highs, lows and closes; breakouts above or below the Kumo do not guarantee future price direction and often whipsaw in sideways markets. Trading crypto, futures, stocks and forex carries a high risk of loss.</p><div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div><div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div><h2>FAQ</h2><h3>How is the Ichimoku Cloud calculated?</h3><p>Each core Ichimoku line is a Donchian midpoint: <code>(Highest High + Lowest Low) / 2</code> over its lookback window. Tenkan-sen uses 9 periods, Kijun-sen uses 26 periods, Senkou Span A averages Tenkan and Kijun and shifts forward by <code>displacement − 1</code> bars, Senkou Span B uses the 52-period midpoint shifted forward by the same distance, and Chikou Span plots the current close backward by the same displacement.</p><h3>What are standard vs crypto Ichimoku settings?</h3><p>Traditional Ichimoku uses <b>(9, 26, 52, 26)</b>. Because crypto markets trade 24/7, some traders also test doubled settings like <b>(20, 60, 120, 30)</b> or faster swing settings like <b>(7, 22, 44, 22)</b>.</p><h3>How many candles do I need for the current Ichimoku Cloud?</h3><p>You need at least <b>Span B</b> candles (52 for standard settings) to compute Tenkan, Kijun and the projected future cloud, and <b>Span B + Displacement − 1</b> candles (77 for standard settings) to also see the shifted Current Cloud at the latest bar.</p><h3>Does this calculator match TradingView's built-in Ichimoku Cloud indicator?</h3><p>Yes. It uses TradingView's exact Donchian midpoint definitions and inclusive displacement offset (<code>displacement − 1</code>, so displacement 26 shifts Senkou Span A &amp; B 25 bars forward and Chikou Span 25 bars back).</p><h3>What is a bullish vs bearish Kumo (Cloud) and TK cross?</h3><p>The Cloud (Kumo) is bullish when Senkou Span A is above Senkou Span B and bearish when Span A is below Span B. A bullish TK cross occurs when Tenkan-sen crosses above Kijun-sen; traders typically weigh whether the cross occurred above, inside or below the Cloud.</p>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>function $(i){return document.getElementById(i)}function v(i){return parseFloat(($(i).value||'0').replace(/[^0-9.-]/g,''))||0}function m(x){return '$'+x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}function m0(x){return '$'+Math.round(x).toLocaleString()}</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
