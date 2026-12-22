@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parabolic SAR Calculator (Stop &amp; Reverse Trailing Stop)</title><meta name="description" content="Free Parabolic SAR calculator: paste highs, lows and closes to compute Wilder and TradingView-compatible SAR stop levels, Acceleration Factor (AF), Extreme Point (EP), trend flips and next-bar trailing stop."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/parabolic-sar-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Parabolic SAR Calculator (Stop &amp; Reverse Trailing Stop)"><meta property="og:description" content="Free Parabolic SAR calculator: paste highs, lows and closes to compute Wilder and TradingView-compatible SAR stop levels, Acceleration Factor (AF), Extreme Point (EP), trend flips and next-bar trailing stop."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/parabolic-sar-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:110px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.d{font-size:.85em;color:#667}.toc{background:#fafbfc;border:1px solid #eee;padding:10px 16px}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Parabolic SAR Calculator (Stop and Reverse Trailing Stop)","description":"Free Parabolic SAR calculator: paste highs, lows and closes to compute Wilder and TradingView-compatible SAR stop levels, Acceleration Factor (AF), Extreme Point (EP), trend flips and next-bar trailing stop.","url":"https://barood-labs.github.io/crypto-money-tools/parabolic-sar-calculator.html","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Crypto Money Tools"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@context":"https://schema.org","@type":"Question","name":"How is Parabolic SAR calculated?","acceptedAnswer":{"@type":"Answer","text":"Each bar's Parabolic SAR moves toward the Extreme Point (EP, the highest high in an uptrend or lowest low in a downtrend) by the Acceleration Factor (AF): SAR_next = SAR + AF * (EP - SAR). In an uptrend, the SAR cannot be higher than the prior two bars' lows; in a downtrend, it cannot be lower than the prior two bars' highs. When price crosses the SAR, the trend flips, SAR resets to the previous EP (clamped outside the reversal bar), and AF resets to Start."}},{"@context":"https://schema.org","@type":"Question","name":"What are standard vs crypto Parabolic SAR settings?","acceptedAnswer":{"@type":"Answer","text":"Welles Wilder's classic default is Start 0.02, Increment 0.02, and Max AF 0.20 (matching TradingView's default ta.sar). Faster scalping setups often test (0.03, 0.03, 0.25), while slower swing setups on volatile crypto pairs often use (0.01, 0.01, 0.10) to reduce whipsaws."}},{"@context":"https://schema.org","@type":"Question","name":"What is the Next-Bar Projected SAR?","acceptedAnswer":{"@type":"Answer","text":"Because Parabolic SAR is a trailing stop-and-reverse level, traders use the projected SAR for the upcoming candle as their live trailing stop order, assuming the current bar closes without flipping the trend."}},{"@context":"https://schema.org","@type":"Question","name":"Does Parabolic SAR work in sideways markets?","acceptedAnswer":{"@type":"Answer","text":"No. Like Supertrend and moving averages, Parabolic SAR is a trend-following indicator and frequently whipsaws in choppy, range-bound markets. Many traders pair it with ADX (for example requiring ADX above 25) to filter out sideways ranges."}},{"@context":"https://schema.org","@type":"Question","name":"How many candles do I need to calculate Parabolic SAR?","acceptedAnswer":{"@type":"Answer","text":"The formula needs at least 3 candles (High, Low, Close) to initialize and apply Wilder's two-bar clamping rule, though pasting 20 or more bars gives a much more realistic Acceleration Factor and Extreme Point."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<h1>Parabolic SAR Calculator (Stop &amp; Reverse Trailing Stop)</h1>
+<p>Paste <b>High, Low, Close</b> candles (one per line, oldest first) to calculate Wilder and TradingView-compatible <b>Parabolic SAR</b> stop levels, <b>Extreme Point (EP)</b>, <b>Acceleration Factor (AF)</b>, trend flips, distance to stop, and the <b>Next-Bar Projected SAR</b> trailing stop. Runs 100% in your browser.</p>
+<div class="tool">
+<div>
+<label>Start AF<br><input id="afStart" type="number" step="0.005" min="0.001" max="0.5" value="0.02"></label>
+<label>AF Step (Inc)<br><input id="afInc" type="number" step="0.005" min="0.001" max="0.5" value="0.02"></label>
+<label>Max AF<br><input id="afMax" type="number" step="0.01" min="0.01" max="1" value="0.20"></label>
+</div>
+<p style="margin:8px 0 4px"><b>Candles</b> <span class="d">(one per line: <code>high, low, close</code> — oldest first; minimum 3 candles, 20+ recommended)</span></p>
+<textarea id="hlc">86200,84800,85600
+87100,85400,86800
+88300,86500,87900
+89400,87600,89100
+90800,88900,90300
+91900,89900,91400
+92700,90800,92200
+93600,91600,93100
+94200,92300,93700
+94800,92900,94100
+94500,92100,92600
+93100,90400,90900
+91400,88900,89500
+90100,87600,88200
+88900,86400,87100
+87800,85500,86200
+86900,84600,85300
+86100,83900,84700
+85800,83600,85200
+86700,84700,86300
+87900,85900,87500
+89200,87100,88800
+90600,88400,90100
+91800,89700,91300
+93100,90900,92600
+94400,92200,93900
+95600,93400,95100
+96800,94600,96200
+97900,95700,97400
+99100,96900,98500</textarea>
+<div>
+<button id="calcBtn" onclick="calcPsar()">Calculate Parabolic SAR</button>
+<button class="sec" onclick="setPreset(0.02,0.02,0.20)">Standard (0.02, 0.02, 0.20)</button>
+<button class="sec" onclick="setPreset(0.03,0.03,0.25)">Fast (0.03, 0.03, 0.25)</button>
+<button class="sec" onclick="setPreset(0.01,0.01,0.10)">Slow Swing (0.01, 0.01, 0.10)</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+<script>
+function setPreset(s, i, m) {
+  document.getElementById('afStart').value = s;
+  document.getElementById('afInc').value = i;
+  document.getElementById('afMax').value = m;
+  calcPsar();
+}
+function parseCandles(txt) {
+  var rows = [];
+  var lines = txt.split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].trim();
+    if (!line) continue;
+    var parts = line.split(/[\s,;\t]+/).map(Number).filter(function(x){ return !isNaN(x); });
+    if (parts.length >= 2) {
+      var h = parts[0], l = parts[1], c = parts.length >= 3 ? parts[2] : (h + l) / 2;
+      if (l > h) { var t = h; h = l; l = t; }
+      rows.push({ h: h, l: l, c: c });
+    }
+  }
+  return rows;
+}
+function computePsar(rows, startAf, incAf, maxAf) {
+  var n = rows.length;
+  var out = [];
+  if (n < 3) return out;
+  var isUp = rows[1].c >= rows[0].c;
+  var sar = isUp ? rows[0].l : rows[0].h;
+  var ep = isUp ? Math.max(rows[0].h, rows[1].h) : Math.min(rows[0].l, rows[1].l);
+  var af = startAf;
+  out.push({ bar: 1, h: rows[0].h, l: rows[0].l, c: rows[0].c, isUp: isUp, sar: null, ep: isUp ? rows[0].h : rows[0].l, af: startAf, flip: '' });
+  var flip1 = '';
+  if (isUp && rows[1].l < sar) {
+    isUp = false;
+    sar = Math.max(rows[0].h, rows[1].h);
+    ep = rows[1].l;
+    af = startAf;
+    flip1 = 'Bearish Flip';
+  } else if (!isUp && rows[1].h > sar) {
+    isUp = true;
+    sar = Math.min(rows[0].l, rows[1].l);
+    ep = rows[1].h;
+    af = startAf;
+    flip1 = 'Bullish Flip';
+  } else {
+    if (isUp && rows[1].h > rows[0].h) af = Math.min(maxAf, +(af + incAf).toFixed(10));
+    if (!isUp && rows[1].l < rows[0].l) af = Math.min(maxAf, +(af + incAf).toFixed(10));
+  }
+  out.push({ bar: 2, h: rows[1].h, l: rows[1].l, c: rows[1].c, isUp: isUp, sar: sar, ep: ep, af: af, flip: flip1 });
+  for (var i = 2; i < n; i++) {
+    var prevSar = sar, prevEp = ep, prevAf = af;
+    var cand = prevSar + prevAf * (prevEp - prevSar);
+    if (isUp) cand = Math.min(cand, rows[i - 1].l, rows[i - 2].l);
+    else cand = Math.max(cand, rows[i - 1].h, rows[i - 2].h);
+    var flip = '';
+    if (isUp && rows[i].l < cand) {
+      isUp = false;
+      sar = Math.max(prevEp, rows[i - 1].h, rows[i].h);
+      ep = rows[i].l;
+      af = startAf;
+      flip = 'Bearish Flip';
+    } else if (!isUp && rows[i].h > cand) {
+      isUp = true;
+      sar = Math.min(prevEp, rows[i - 1].l, rows[i].l);
+      ep = rows[i].h;
+      af = startAf;
+      flip = 'Bullish Flip';
+    } else {
+      sar = cand;
+      if (isUp && rows[i].h > prevEp) {
+        ep = rows[i].h;
+        af = Math.min(maxAf, +(prevAf + incAf).toFixed(10));
+      } else if (!isUp && rows[i].l < prevEp) {
+        ep = rows[i].l;
+        af = Math.min(maxAf, +(prevAf + incAf).toFixed(10));
+      }
+    }
+    out.push({ bar: i + 1, h: rows[i].h, l: rows[i].l, c: rows[i].c, isUp: isUp, sar: sar, ep: ep, af: af, flip: flip });
+  }
+  var nextSar = sar + af * (ep - sar);
+  if (isUp) nextSar = Math.min(nextSar, rows[n - 1].l, rows[n - 2].l);
+  else nextSar = Math.max(nextSar, rows[n - 1].h, rows[n - 2].h);
+  return { series: out, nextSar: nextSar };
+}
+function fmtNum(x) {
+  if (x === null || x === undefined || isNaN(x)) return '—';
+  var abs = Math.abs(x);
+  var dec = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
+  return x.toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function calcPsar() {
+  var startAf = parseFloat(document.getElementById('afStart').value) || 0.02;
+  var incAf = parseFloat(document.getElementById('afInc').value) || 0.02;
+  var maxAf = parseFloat(document.getElementById('afMax').value) || 0.20;
+  var outEl = document.getElementById('out');
+  if (startAf <= 0 || incAf <= 0 || maxAf < startAf) {
+    outEl.innerHTML = '<p style="color:#b00020">Please enter positive AF values with Max AF ≥ Start AF.</p>';
+    return;
+  }
+  var rows = parseCandles(document.getElementById('hlc').value);
+  if (rows.length < 3) {
+    outEl.innerHTML = '<p style="color:#b00020">Please enter at least 3 candles (<code>high, low, close</code>, one per line).</p>';
+    return;
+  }
+  var res = computePsar(rows, startAf, incAf, maxAf);
+  var s = res.series;
+  var last = s[s.length - 1];
+  var flips = s.filter(function(r){ return r.flip !== ''; });
+  var lastFlip = flips.length ? flips[flips.length - 1] : null;
+  var dist = last.c - last.sar;
+  var distPct = (dist / last.c) * 100;
+  var nextDistPct = ((last.c - res.nextSar) / last.c) * 100;
+  var trendLabel = last.isUp ? 'Bullish (Uptrend — SAR below price)' : 'Bearish (Downtrend — SAR above price)';
+  var html = '<p class="big">' + trendLabel + '</p>';
+  html += '<table><tr><th>Metric</th><th>Value</th><th>Notes</th></tr>';
+  html += '<tr><td>Latest Close (Bar ' + last.bar + ')</td><td><b>' + fmtNum(last.c) + '</b></td><td>' + rows.length + ' candles (' + startAf + ', ' + incAf + ', ' + maxAf + ')</td></tr>';
+  html += '<tr><td>Current Parabolic SAR</td><td><b>' + fmtNum(last.sar) + '</b></td><td>' + (last.isUp ? 'Support / Long stop' : 'Resistance / Short stop') + ' · ' + (distPct >= 0 ? '+' : '') + distPct.toFixed(2) + '% from SAR</td></tr>';
+  html += '<tr><td>Next-Bar Projected SAR</td><td><b>' + fmtNum(res.nextSar) + '</b></td><td>Upcoming trailing stop (' + (nextDistPct >= 0 ? '+' : '') + nextDistPct.toFixed(2) + '% from close)</td></tr>';
+  html += '<tr><td>Extreme Point (EP)</td><td>' + fmtNum(last.ep) + '</td><td>' + (last.isUp ? 'Highest high' : 'Lowest low') + ' of current trend</td></tr>';
+  html += '<tr><td>Acceleration Factor (AF)</td><td>' + last.af.toFixed(3) + '</td><td>Max AF ' + maxAf.toFixed(2) + (last.af >= maxAf ? ' (at cap)' : ' (accelerating)') + '</td></tr>';
+  html += '<tr><td>Latest Trend Flip</td><td>' + (lastFlip ? lastFlip.flip + ' (Bar ' + lastFlip.bar + ')' : 'None in window') + '</td><td>' + (lastFlip ? 'Close ' + fmtNum(lastFlip.c) + ' · ' + flips.length + ' total flip' + (flips.length === 1 ? '' : 's') : 'Single continuous trend') + '</td></tr>';
+  html += '</table>';
+  var recent = s.slice(-12).reverse();
+  html += '<h3 style="margin:14px 0 6px">Recent 12 Bars (Newest First)</h3>';
+  html += '<table><tr><th>Bar</th><th>High</th><th>Low</th><th>Close</th><th>Trend</th><th>SAR</th><th>EP</th><th>AF</th><th>Event</th></tr>';
+  for (var j = 0; j < recent.length; j++) {
+    var r = recent[j];
+    html += '<tr><td>' + r.bar + '</td><td>' + fmtNum(r.h) + '</td><td>' + fmtNum(r.l) + '</td><td>' + fmtNum(r.c) + '</td><td>' + (r.isUp ? 'Bull' : 'Bear') + '</td><td><b>' + fmtNum(r.sar) + '</b></td><td>' + fmtNum(r.ep) + '</td><td>' + r.af.toFixed(2) + '</td><td>' + (r.flip || '—') + '</td></tr>';
+  }
+  html += '</table>';
+  outEl.innerHTML = html;
+}
+if (typeof document !== 'undefined') calcPsar();
+</script>
+<h2>How the Parabolic SAR formula works</h2>
+<p>Created by J. Welles Wilder Jr. (1978), <b>Parabolic SAR</b> ("Stop and Reverse") plots a trailing dot below price in an uptrend and above price in a downtrend. Each bar moves the stop closer to price as the trend makes new extremes:</p>
+<table><tr><th>Rule</th><th>Uptrend (Long)</th><th>Downtrend (Short)</th></tr>
+<tr><td><b>Next-Bar Formula</b></td><td><code>SAR_next = SAR + AF × (EP − SAR)</code></td><td><code>SAR_next = SAR + AF × (EP − SAR)</code></td></tr>
+<tr><td><b>Extreme Point (EP)</b></td><td>Highest High of current uptrend</td><td>Lowest Low of current downtrend</td></tr>
+<tr><td><b>Acceleration Factor (AF)</b></td><td>Starts at 0.02; +0.02 on each new EP, capped at 0.20</td><td>Starts at 0.02; +0.02 on each new EP, capped at 0.20</td></tr>
+<tr><td><b>Two-Bar Clamp</b></td><td>Cannot exceed <code>min(Low[i−1], Low[i−2])</code></td><td>Cannot fall below <code>max(High[i−1], High[i−2])</code></td></tr>
+<tr><td><b>Reversal Trigger</b></td><td>Current Low &lt; SAR → flip Bearish, SAR = prev EP</td><td>Current High &gt; SAR → flip Bullish, SAR = prev EP</td></tr></table>
+<h2>Related tools</h2><p>Pair Parabolic SAR with trend strength and trailing-stop calculators: <a href="supertrend-calculator.html">Supertrend calculator</a>, <a href="adx-calculator.html">ADX calculator</a>, <a href="ichimoku-cloud-calculator.html">Ichimoku Cloud calculator</a>, <a href="atr-stop-loss-calculator.html">ATR Stop-Loss calculator</a>, <a href="trailing-stop-calculator.html">Trailing Stop calculator</a>, <a href="moving-average-calculator.html">Moving Average calculator</a>, and size every trade in the <a href="position-size-calculator.html">position size calculator</a>.</p>
+<p class="d">Educational tool only, not financial advice. Parabolic SAR is a trend-following indicator that works best in sustained directional moves and often generates false flips in sideways ranges. Trading crypto, futures, stocks and forex carries a high risk of loss.</p><div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div><div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div><h2>FAQ</h2><h3>How is Parabolic SAR calculated?</h3><p>Each bar updates <code>SAR_next = SAR + AF × (EP − SAR)</code>, where <b>EP</b> is the current trend's highest high (uptrend) or lowest low (downtrend) and <b>AF</b> starts at 0.02 and increases by 0.02 on every new extreme up to 0.20. In an uptrend, SAR is clamped at or below the prior two bars' lows; in a downtrend, at or above the prior two bars' highs. When price touches or crosses SAR, the trend reverses.</p><h3>What are standard vs crypto Parabolic SAR settings?</h3><p>Wilder's standard setting is <b>(0.02, 0.02, 0.20)</b>, which matches TradingView's default. Scalpers sometimes tighten to <b>(0.03, 0.03, 0.25)</b>, while crypto swing traders often slow it down to <b>(0.01, 0.01, 0.10)</b> to avoid getting stopped out by normal volatility.</p><h3>What is the Next-Bar Projected SAR?</h3><p>It is the Parabolic SAR level calculated for the upcoming bar assuming the current candle closes without reversing the trend. Many traders use it directly as their next trailing stop price.</p><h3>Does Parabolic SAR work in sideways markets?</h3><p>No. Parabolic SAR performs best in strong trends and frequently whipsaws in flat ranges. Combining it with an <a href="adx-calculator.html">ADX filter</a> (e.g. ADX &gt; 25) helps avoid low-trend chop.</p><h3>How many candles do I need to calculate Parabolic SAR?</h3><p>At least <b>3 candles</b> are required for Wilder's two-bar clamping rule, though 20 or more bars allow the Extreme Point and Acceleration Factor to reflect the real trend.</p>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>function $(i){return document.getElementById(i)}function v(i){return parseFloat(($(i).value||'0').replace(/[^0-9.-]/g,''))||0}function m(x){return '$'+x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}function m0(x){return '$'+Math.round(x).toLocaleString()}</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
