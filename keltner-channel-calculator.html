@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keltner Channel Calculator (EMA, ATR Bands &amp; TTM Squeeze Check)</title><meta name="description" content="Free Keltner Channel calculator: paste highs, lows and closes to compute TradingView-compatible EMA midline, ATR upper and lower bands, channel width, position %, breakout status and Bollinger Band squeeze check."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/keltner-channel-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Keltner Channel Calculator (EMA, ATR Bands &amp; TTM Squeeze Check)"><meta property="og:description" content="Free Keltner Channel calculator: paste highs, lows and closes to compute TradingView-compatible EMA midline, ATR upper and lower bands, channel width, position %, breakout status and Bollinger Band squeeze check."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/keltner-channel-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.94em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Keltner Channel Calculator (EMA, ATR Bands and TTM Squeeze Check)","description":"Free Keltner Channel calculator: paste highs, lows and closes to compute TradingView-compatible EMA midline, ATR upper and lower bands, channel width, position %, breakout status and Bollinger Band squeeze check.","url":"https://barood-labs.github.io/crypto-money-tools/keltner-channel-calculator.html","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Crypto Money Tools"},"publisher":{"@type":"Organization","name":"Crypto Money Tools"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are Keltner Channels calculated?","acceptedAnswer":{"@type":"Answer","text":"Modern Keltner Channels (Linda Raschke / TradingView default) use a 20-period EMA as the middle line, then add and subtract a multiple of the Average True Range: Upper = EMA(20) + Multiplier * ATR(10), Lower = EMA(20) - Multiplier * ATR(10)."}},{"@type":"Question","name":"What is the difference between Keltner Channels and Bollinger Bands?","acceptedAnswer":{"@type":"Answer","text":"Bollinger Bands use standard deviation around an SMA, while Keltner Channels use Average True Range (ATR) around an EMA. Because ATR responds more smoothly to intraday ranges, Keltner Channels produce fewer false breakouts in choppy markets."}},{"@type":"Question","name":"How does the TTM Squeeze use Keltner Channels?","acceptedAnswer":{"@type":"Answer","text":"A TTM Squeeze triggers when 20-period, 2.0-sigma Bollinger Bands contract completely inside the 20-period, 1.5x ATR Keltner Channels, signaling unusually low volatility that often precedes a sharp directional breakout."}},{"@type":"Question","name":"What settings work best for crypto Keltner Channels?","acceptedAnswer":{"@type":"Answer","text":"TradingView's default is (20, 10, 2.0x) with Wilder RMA ATR. For squeeze setups, traders use (20, 20, 1.5x). For volatile crypto swing trades, widening to (20, 14, 2.5x) reduces whipsaws."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>Keltner Channel Calculator</h1>
+<p>Paste candle <b>High, Low, Close</b> rows (oldest first, one per line) to calculate <b>TradingView-compatible Keltner Channels</b>: EMA middle line, ATR upper and lower bands, channel width, % position in channel, breakout state, and a live <b>Bollinger Bands vs Keltner (TTM Squeeze)</b> check. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>EMA Length<br><input id="emaLen" type="number" min="2" max="200" step="1" value="20"></label>
+  <label>ATR Length<br><input id="atrLen" type="number" min="2" max="200" step="1" value="10"></label>
+  <label>Multiplier<br><input id="mult" type="number" min="0.1" max="10" step="0.1" value="2.0"></label>
+  <label>ATR Method<br><select id="atrMode" style="width:136px"><option value="rma">Wilder RMA (TV)</option><option value="sma">Simple SMA</option></select></label>
+</div>
+<div class="noprint" style="margin:6px 0 10px">
+  <button type="button" class="sec" onclick="preset(20,10,2,'rma')">Standard (20, 10, 2.0x)</button>
+  <button type="button" class="sec" onclick="preset(20,20,1.5,'sma')">TTM Squeeze (20, 20, 1.5x)</button>
+  <button type="button" class="sec" onclick="preset(20,14,2.5,'rma')">Wide Swing (20, 14, 2.5x)</button>
+</div>
+<label style="display:block;margin:8px 0 4px"><b>Candles</b> <span class="d">(oldest first — <code>High, Low, Close</code> per line; also accepts <code>Open, High, Low, Close</code> or closes-only)</span></label>
+<textarea id="bars">94820, 92910, 93650
+95100, 93200, 94480
+95420, 93800, 94120
+94950, 93150, 93580
+94300, 92600, 93910
+95250, 93700, 94890
+96180, 94550, 95740
+96620, 95120, 95980
+96400, 94980, 95420
+95900, 94610, 95210
+95650, 94700, 95380
+95880, 94920, 95510
+96020, 95050, 95640
+96150, 95180, 95790
+96240, 95300, 95860
+96380, 95410, 95990
+96500, 95520, 96140
+96680, 95700, 96320
+96910, 95980, 96650
+97340, 96280, 97120
+97850, 96740, 97580
+98420, 97150, 98110
+99100, 97680, 98790
+99650, 98210, 99340
+100480, 98850, 100120
+101200, 99420, 100780
+101850, 100150, 101420
+102400, 100680, 101960</textarea>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate Keltner Channels</button>
+  <button type="button" class="sec" onclick="window.print()">Print / PDF</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+
+<h2>How to read Keltner Channels</h2>
+<ul>
+  <li><b>Middle Line (EMA):</b> Tracks the baseline trend. Rising EMA with price above the midline signals bullish control; falling EMA with price below signals bearish control.</li>
+  <li><b>Upper &amp; Lower Bands (EMA ± Multiplier × ATR):</b> Set dynamic volatility boundaries using Average True Range instead of standard deviation. A close above the Upper Band signals an upside volatility breakout; a close below the Lower Band signals a downside breakdown.</li>
+  <li><b>Position in Channel (%):</b> <code>(Close − Lower) / (Upper − Lower) × 100</code>. Values near 50% sit on the EMA; above 100% is outside the upper band; below 0% is outside the lower band.</li>
+  <li><b>Bollinger vs Keltner (TTM Squeeze):</b> When 20-period, 2σ Bollinger Bands compress inside the Keltner Channel (classic setup: 20, 20, 1.5x), volatility is coiled and a breakout move often follows.</li>
+</ul>
+
+<h2>Related tools</h2>
+<p>Pair Keltner Channels with volatility and trend calculators: <a href="bollinger-bands-calculator.html">Bollinger Bands calculator</a>, <a href="atr-stop-loss-calculator.html">ATR Stop-Loss calculator</a>, <a href="parabolic-sar-calculator.html">Parabolic SAR calculator</a>, <a href="supertrend-calculator.html">Supertrend calculator</a>, <a href="adx-calculator.html">ADX calculator</a>, <a href="moving-average-calculator.html">Moving Average calculator</a>, and size every trade in the <a href="position-size-calculator.html">position size calculator</a>.</p>
+<p class="d">Educational tool only, not financial advice. Keltner Channels measure past price and volatility; a band breakout or squeeze does not guarantee future direction. Trading crypto, futures, stocks and forex carries a high risk of loss.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How are Keltner Channels calculated?</h3>
+<p>Modern Keltner Channels (Linda Raschke / TradingView default) compute an Exponential Moving Average for the middle line and add/subtract a multiple of Average True Range: <code>Upper = EMA(N) + k × ATR(M)</code> and <code>Lower = EMA(N) − k × ATR(M)</code>.</p>
+<h3>What is the difference between Keltner Channels and Bollinger Bands?</h3>
+<p>Bollinger Bands measure volatility with standard deviation around an SMA, while Keltner Channels use Average True Range around an EMA. ATR weights true high-low gaps and ranges smoothly, so Keltner Channels tend to whip less during sudden single-candle spikes.</p>
+<h3>How does the TTM Squeeze use Keltner Channels?</h3>
+<p>Click the <b>TTM Squeeze (20, 20, 1.5x)</b> preset above. When 20-period, 2.0σ Bollinger Bands sit completely inside the 1.5× ATR Keltner Channels, the market is in a low-volatility squeeze that often precedes an expansion move.</p>
+<h3>How many candles do I need?</h3>
+<p>You need at least <code>max(EMA Length, ATR Length)</code> candles to produce the first Keltner Channel value (20 candles for the default 20/10 setting). Pasting 25–50 candles lets the EMA and Wilder ATR fully stabilize.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+
+<script>
+function fmt(x){
+  if(!isFinite(x)) return '—';
+  const a=Math.abs(x);
+  const d=a>=1000?2:a>=1?4:6;
+  return x.toLocaleString(undefined,{minimumFractionDigits:Math.min(2,d),maximumFractionDigits:d});
+}
+function parseBars(txt){
+  const lines=txt.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const bars=[]; let closeOnly=false;
+  for(const line of lines){
+    if(/^[a-zA-Z]/.test(line)) continue;
+    const nums=line.split(/[\s,;\t]+/).map(s=>parseFloat(s.replace(/[^0-9.\-]/g,''))).filter(n=>isFinite(n));
+    if(nums.length===1){ closeOnly=true; bars.push({h:nums[0],l:nums[0],c:nums[0]}); }
+    else if(nums.length===3){ bars.push({h:Math.max(nums[0],nums[1],nums[2]),l:Math.min(nums[0],nums[1],nums[2]),c:nums[2]}); }
+    else if(nums.length>=4){
+      // Assume O,H,L,C (or O,H,L,C,V)
+      const h=nums[1], l=nums[2], c=nums[3];
+      bars.push({h:Math.max(h,l,c),l:Math.min(h,l,c),c});
+    }
+  }
+  return {bars, closeOnly};
+}
+function computeKC(bars, emaLen, atrLen, mult, atrMode){
+  const n=bars.length;
+  const ema=new Array(n).fill(NaN);
+  const tr=new Array(n).fill(NaN);
+  const atr=new Array(n).fill(NaN);
+  // EMA seeded with SMA
+  if(n>=emaLen){
+    let sum=0; for(let i=0;i<emaLen;i++) sum+=bars[i].c;
+    ema[emaLen-1]=sum/emaLen;
+    const k=2/(emaLen+1);
+    for(let i=emaLen;i<n;i++) ema[i]=bars[i].c*k + ema[i-1]*(1-k);
+  }
+  // True Range
+  for(let i=0;i<n;i++){
+    if(i===0) tr[i]=bars[i].h-bars[i].l;
+    else tr[i]=Math.max(bars[i].h-bars[i].l, Math.abs(bars[i].h-bars[i-1].c), Math.abs(bars[i].l-bars[i-1].c));
+  }
+  // ATR
+  if(n>=atrLen){
+    if(atrMode==='sma'){
+      let sum=0;
+      for(let i=0;i<n;i++){
+        sum+=tr[i];
+        if(i>=atrLen) sum-=tr[i-atrLen];
+        if(i>=atrLen-1) atr[i]=sum/atrLen;
+      }
+    } else {
+      let sum=0; for(let i=0;i<atrLen;i++) sum+=tr[i];
+      atr[atrLen-1]=sum/atrLen;
+      for(let i=atrLen;i<n;i++) atr[i]=(atr[i-1]*(atrLen-1)+tr[i])/atrLen;
+    }
+  }
+  const rows=[];
+  for(let i=0;i<n;i++){
+    const m=ema[i], a=atr[i];
+    const u=isFinite(m)&&isFinite(a)?m+mult*a:NaN;
+    const l=isFinite(m)&&isFinite(a)?m-mult*a:NaN;
+    const w=isFinite(u)&&isFinite(l)?u-l:NaN;
+    const pos=isFinite(w)&&w>0?((bars[i].c-l)/w)*100:NaN;
+    rows.push({i:i+1, h:bars[i].h, l:bars[i].l, c:bars[i].c, ema:m, atr:a, upper:u, lower:l, width:w, pos});
+  }
+  // Optional 20-period, 2-sigma Bollinger Bands on latest bar for TTM Squeeze check
+  let squeeze=null;
+  if(n>=20){
+    const slice=bars.slice(n-20).map(b=>b.c);
+    const mean=slice.reduce((s,x)=>s+x,0)/20;
+    const variance=slice.reduce((s,x)=>s+(x-mean)*(x-mean),0)/20;
+    const sd=Math.sqrt(variance);
+    const bbU=mean+2*sd, bbL=mean-2*sd;
+    const last=rows[n-1];
+    if(isFinite(last.upper)&&isFinite(last.lower)){
+      squeeze={bbU, bbL, on:(bbU<last.upper && bbL>last.lower)};
+    }
+  }
+  return {rows, squeeze};
+}
+function preset(e,a,m,mode){
+  document.getElementById('emaLen').value=e;
+  document.getElementById('atrLen').value=a;
+  document.getElementById('mult').value=m;
+  document.getElementById('atrMode').value=mode;
+  calc();
+}
+function calc(){
+  const emaLen=Math.max(2,Math.min(200,parseInt(document.getElementById('emaLen').value,10)||20));
+  const atrLen=Math.max(2,Math.min(200,parseInt(document.getElementById('atrLen').value,10)||10));
+  const mult=Math.max(0.1,Math.min(10,parseFloat(document.getElementById('mult').value)||2));
+  const atrMode=document.getElementById('atrMode').value;
+  const {bars, closeOnly}=parseBars(document.getElementById('bars').value);
+  const need=Math.max(emaLen,atrLen);
+  const out=document.getElementById('out');
+  if(bars.length<need){
+    out.innerHTML='<p style="color:#b42318"><b>Need at least '+need+' candles</b> for EMA('+emaLen+') and ATR('+atrLen+'). You pasted '+bars.length+'.</p>';
+    return;
+  }
+  const {rows, squeeze}=computeKC(bars, emaLen, atrLen, mult, atrMode);
+  const last=rows[rows.length-1];
+  const prev=rows[rows.length-2];
+  const widthPct=(last.width/last.ema)*100;
+  const distUpperPct=((last.upper-last.c)/last.c)*100;
+  const distLowerPct=((last.c-last.lower)/last.c)*100;
+  let stateBadge='<span class="pill mid">Inside Channel</span>';
+  if(last.c>last.upper) stateBadge='<span class="pill up">Upper Breakout (+'+((last.c-last.upper)/last.upper*100).toFixed(2)+'%)</span>';
+  else if(last.c<last.lower) stateBadge='<span class="pill dn">Lower Breakdown (−'+((last.lower-last.c)/last.lower*100).toFixed(2)+'%)</span>';
+  else if(last.c>=last.ema) stateBadge='<span class="pill up">Upper Half (Above EMA)</span>';
+  else stateBadge='<span class="pill dn">Lower Half (Below EMA)</span>';
+
+  const emaSlope=isFinite(prev.ema)?(last.ema>prev.ema?'Rising ↑':last.ema<prev.ema?'Falling ↓':'Flat →'):'—';
+  let sqHtml='';
+  if(squeeze){
+    sqHtml='<p style="margin:8px 0"><b>Bollinger (20, 2σ) vs Keltner Check:</b> '
+      +(squeeze.on?'<span class="pill sq">SQUEEZE ON (BB inside KC)</span>':'<span class="pill mid">Squeeze OFF (BB outside KC)</span>')
+      +' <span class="d">(BB: '+fmt(squeeze.bbL)+' – '+fmt(squeeze.bbU)+')</span></p>';
+  }
+  const closeWarn=closeOnly?'<p class="d" style="color:#945800">Note: Closes-only input detected — High and Low were set equal to Close, so ATR reflects close-to-close gaps only. Paste High, Low, Close for full True Range.</p>':'';
+
+  let tbl='<table><thead><tr><th>Bar</th><th>Close</th><th>Lower KC</th><th>EMA ('+emaLen+')</th><th>Upper KC</th><th>ATR ('+atrLen+')</th><th>Pos %</th><th>Zone</th></tr></thead><tbody>';
+  const show=rows.slice(Math.max(need-1, rows.length-12));
+  for(const r of show){
+    const z=r.c>r.upper?'Breakout ↑':r.c<r.lower?'Breakdown ↓':r.c>=r.ema?'Upper Half':'Lower Half';
+    tbl+='<tr><td>'+r.i+'</td><td>'+fmt(r.c)+'</td><td>'+fmt(r.lower)+'</td><td><b>'+fmt(r.ema)+'</b></td><td>'+fmt(r.upper)+'</td><td>'+fmt(r.atr)+'</td><td>'+(isFinite(r.pos)?r.pos.toFixed(1)+'%':'—')+'</td><td>'+z+'</td></tr>';
+  }
+  tbl+='</tbody></table>';
+
+  out.innerHTML=closeWarn
+    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0">'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Upper Band</div><div class="big">'+fmt(last.upper)+'</div><div class="d">'+(distUpperPct>=0?'+'+distUpperPct.toFixed(2)+'% to break':Math.abs(distUpperPct).toFixed(2)+'% above')+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Middle EMA ('+emaLen+')</div><div class="big" style="color:#1b2a41">'+fmt(last.ema)+'</div><div class="d">Slope: '+emaSlope+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Lower Band</div><div class="big" style="color:#b42318">'+fmt(last.lower)+'</div><div class="d">'+(distLowerPct>=0?distLowerPct.toFixed(2)+'% cushion':Math.abs(distLowerPct).toFixed(2)+'% below')+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">ATR ('+atrLen+', '+atrMode.toUpperCase()+')</div><div class="big" style="color:#344054">'+fmt(last.atr)+'</div><div class="d">Width: '+widthPct.toFixed(2)+'%</div></div>'
+    +'</div>'
+    +'<p style="margin:8px 0"><b>Latest Close ('+fmt(last.c)+'):</b> '+stateBadge+' · <b>Channel Position:</b> '+(isFinite(last.pos)?last.pos.toFixed(1)+'%':'—')+'</p>'
+    +sqHtml
+    +'<h3 style="margin:14px 0 6px">Recent '+show.length+' bars</h3>'+tbl;
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
