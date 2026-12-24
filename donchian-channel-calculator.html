@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donchian Channel Calculator (Upper, Middle, Lower Bands &amp; Turtle Breakout)</title><meta name="description" content="Free Donchian Channel calculator: paste highs, lows and closes to compute TradingView-compatible N-period Upper, Middle and Lower Donchian bands, channel width %, position %, breakout signals and Turtle 20/10 or 55/20 exit levels."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/donchian-channel-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Donchian Channel Calculator (Upper, Middle, Lower Bands &amp; Turtle Breakout)"><meta property="og:description" content="Free Donchian Channel calculator: paste highs, lows and closes to compute TradingView-compatible N-period Upper, Middle and Lower Donchian bands, channel width %, position %, breakout signals and Turtle 20/10 or 55/20 exit levels."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/donchian-channel-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.94em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Donchian Channel Calculator (Upper, Middle, Lower Bands and Turtle Breakout)","description":"Free Donchian Channel calculator: paste highs, lows and closes to compute TradingView-compatible N-period Upper, Middle and Lower Donchian bands, channel width %, position %, breakout signals and Turtle 20/10 or 55/20 exit levels.","url":"https://barood-labs.github.io/crypto-money-tools/donchian-channel-calculator.html","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Crypto Money Tools"},"publisher":{"@type":"Organization","name":"Crypto Money Tools"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are Donchian Channels calculated?","acceptedAnswer":{"@type":"Answer","text":"Over a lookback length N (default 20), the Upper Band is the highest High of the last N bars, the Lower Band is the lowest Low of the last N bars, and the Middle Band (basis) is the midpoint: (Upper + Lower) / 2."}},{"@type":"Question","name":"What is the Turtle Trading Donchian Channel rule?","acceptedAnswer":{"@type":"Answer","text":"Classic Turtle System 1 enters long on a breakout above the prior 20-bar high (or short below the prior 20-bar low) and exits when price breaks the opposite 10-bar Donchian band. System 2 uses a slower 55-bar entry channel and a 20-bar exit channel."}},{"@type":"Question","name":"Should Donchian Channels include the current bar or use a 1-bar offset?","acceptedAnswer":{"@type":"Answer","text":"TradingView plots Donchian Channels with offset 0 (including the current bar) by default. When testing whether the current candle broke out of a prior range without lookahead bias, compare the current bar against the 1-bar-offset channel (the previous N bars)."}},{"@type":"Question","name":"How do Donchian Channels differ from Bollinger Bands and Keltner Channels?","acceptedAnswer":{"@type":"Answer","text":"Donchian Channels track pure price extremes (highest high and lowest low) with no moving average or volatility formula, whereas Bollinger Bands use standard deviation around an SMA and Keltner Channels use ATR around an EMA."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>Donchian Channel Calculator</h1>
+<p>Paste candle <b>High, Low, Close</b> rows (oldest first, one per line) to calculate <b>TradingView-compatible Donchian Channels</b>: N-period Upper Band (highest high), Lower Band (lowest low), Middle Band, channel width %, position %, prior-channel breakout check, and <b>Turtle Trading exit levels</b>. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>Channel Length (N)<br><input id="len" type="number" min="2" max="200" step="1" value="20"></label>
+  <label>Exit Length (E)<br><input id="exitLen" type="number" min="2" max="200" step="1" value="10"></label>
+  <label>Window Mode<br><select id="offset" style="width:168px"><option value="0">Include current (TV)</option><option value="1">Prior N bars (Offset 1)</option></select></label>
+</div>
+<div class="noprint" style="margin:6px 0 10px">
+  <button type="button" class="sec" onclick="preset(20,10,0)">Turtle S1 (20 / 10)</button>
+  <button type="button" class="sec" onclick="preset(55,20,0)">Turtle S2 (55 / 20)</button>
+  <button type="button" class="sec" onclick="preset(10,5,0)">Fast Swing (10 / 5)</button>
+  <button type="button" class="sec" onclick="preset(20,10,1)">Breakout Offset 1</button>
+</div>
+<label style="display:block;margin:8px 0 4px"><b>Candles</b> <span class="d">(oldest first — <code>High, Low, Close</code> per line; also accepts <code>Open, High, Low, Close</code> or closes-only)</span></label>
+<textarea id="bars">94820, 92910, 93650
+95100, 93200, 94480
+95420, 93800, 94120
+94950, 93150, 93580
+94300, 92600, 93910
+95250, 93700, 94890
+96180, 94550, 95740
+96620, 95120, 95980
+96400, 94980, 95420
+95900, 94610, 95210
+95650, 94700, 95380
+95880, 94920, 95510
+96020, 95050, 95640
+96150, 95180, 95790
+96240, 95300, 95860
+96380, 95410, 95990
+96500, 95520, 96140
+96680, 95700, 96320
+96910, 95980, 96650
+97340, 96280, 97120
+97850, 96740, 97580
+98420, 97150, 98110
+99100, 97680, 98790
+99650, 98210, 99340
+100480, 98850, 100120</textarea>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate Donchian Channels</button>
+  <button type="button" class="sec" onclick="window.print()">Print / PDF</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+
+<h2>How to read Donchian Channels</h2>
+<ul>
+  <li><b>Upper Band (Highest High of N bars):</b> Marks resistance and the upside breakout trigger. When a candle closes above the prior N-bar Upper Band, trend-following systems treat it as a bullish breakout.</li>
+  <li><b>Lower Band (Lowest Low of N bars):</b> Marks support and the downside breakdown trigger. A close below the prior N-bar Lower Band signals bearish momentum.</li>
+  <li><b>Middle Band ((Upper + Lower) / 2):</b> The 50% equilibrium of the N-bar range. Many traders use it as a trend filter (long above the midline, short below) or pullback entry reference.</li>
+  <li><b>Turtle Exit Channel (E bars):</b> Classic Turtle traders enter on a 20-bar breakout and trail their stop on the opposite 10-bar Donchian band (or 55-bar entry / 20-bar exit for slower trends).</li>
+</ul>
+
+<h2>Related tools</h2>
+<p>Pair Donchian Channels with volatility and trend calculators: <a href="keltner-channel-calculator.html">Keltner Channel calculator</a>, <a href="bollinger-bands-calculator.html">Bollinger Bands calculator</a>, <a href="atr-stop-loss-calculator.html">ATR Stop-Loss calculator</a>, <a href="supertrend-calculator.html">Supertrend calculator</a>, <a href="parabolic-sar-calculator.html">Parabolic SAR calculator</a>, <a href="adx-calculator.html">ADX calculator</a>, and size every trade in the <a href="position-size-calculator.html">position size calculator</a>.</p>
+<p class="d">Educational tool only, not financial advice. Donchian Channels measure past price extremes; a channel breakout does not guarantee follow-through. Trading crypto, futures, stocks and forex carries a high risk of loss.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How are Donchian Channels calculated?</h3>
+<p>Over a lookback window of <code>N</code> bars (default 20), <code>Upper = max(High)</code>, <code>Lower = min(Low)</code>, and <code>Middle = (Upper + Lower) / 2</code>. Channel width percentage is <code>(Upper − Lower) / Middle × 100</code>.</p>
+<h3>What is the Turtle Trading Donchian Channel rule?</h3>
+<p>Richard Dennis's Turtle System 1 enters on a breakout of the prior 20-bar high or low and exits on a break of the opposite 10-bar Donchian band. System 2 uses a 55-bar entry channel and a 20-bar exit channel to catch longer trends with fewer whipsaws.</p>
+<h3>Should Donchian Channels include the current bar or use a 1-bar offset?</h3>
+<p>TradingView's built-in Donchian Channels default to offset 0 (including the current bar). To check whether the latest candle broke out of the previous range without lookahead bias, compare it against the prior N bars (offset 1) — this calculator shows both the selected bands and the live prior-channel breakout check.</p>
+<h3>How do Donchian Channels differ from Bollinger Bands and Keltner Channels?</h3>
+<p>Donchian Channels track pure price highs and lows with no moving average, whereas <a href="bollinger-bands-calculator.html">Bollinger Bands</a> use standard deviation around an SMA and <a href="keltner-channel-calculator.html">Keltner Channels</a> use ATR around an EMA.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>
+function fmt(n){
+  if(!isFinite(n))return '—';
+  const a=Math.abs(n);
+  if(a>=1000)return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(a>=1)return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4});
+  return n.toLocaleString(undefined,{minimumFractionDigits:4,maximumFractionDigits:6});
+}
+function preset(n,e,off){
+  document.getElementById('len').value=n;
+  document.getElementById('exitLen').value=e;
+  document.getElementById('offset').value=String(off);
+  calc();
+}
+function parseBars(txt){
+  const lines=txt.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const bars=[]; let closeOnly=true;
+  for(const line of lines){
+    const parts=line.split(/[,;\t]+/).map(s=>s.trim()).filter(Boolean);
+    const nums=parts.map(s=>parseFloat(s.replace(/[^0-9.eE+-]/g,''))).filter(x=>isFinite(x));
+    if(nums.length===0)continue;
+    let h,l,c;
+    if(nums.length===1){h=l=c=nums[0];}
+    else if(nums.length===2){closeOnly=false;h=Math.max(nums[0],nums[1]);l=Math.min(nums[0],nums[1]);c=nums[1];}
+    else if(nums.length===3){closeOnly=false;h=nums[0];l=nums[1];c=nums[2];}
+    else{closeOnly=false;const tail=nums.slice(-4);h=tail[1];l=tail[2];c=tail[3];}
+    if(h<l){const t=h;h=l;l=t;}
+    bars.push({h,l,c});
+  }
+  return {bars,closeOnly};
+}
+function computeDC(bars,len,exitLen,offset){
+  const rows=[];
+  for(let i=0;i<bars.length;i++){
+    const end=i-offset;
+    const start=end-len+1;
+    let upper=NaN,lower=NaN,mid=NaN,width=NaN,widthPct=NaN,pos=NaN;
+    if(start>=0 && end>=0){
+      upper=-Infinity; lower=Infinity;
+      for(let j=start;j<=end;j++){
+        if(bars[j].h>upper)upper=bars[j].h;
+        if(bars[j].l<lower)lower=bars[j].l;
+      }
+      mid=(upper+lower)/2;
+      width=upper-lower;
+      widthPct=mid>0?(width/mid)*100:NaN;
+      pos=width>0?((bars[i].c-lower)/width)*100:50;
+    }
+    let prevU=NaN,prevL=NaN;
+    if(i-len>=0){
+      prevU=-Infinity; prevL=Infinity;
+      for(let j=i-len;j<=i-1;j++){
+        if(bars[j].h>prevU)prevU=bars[j].h;
+        if(bars[j].l<prevL)prevL=bars[j].l;
+      }
+    }
+    let exitLong=NaN,exitShort=NaN;
+    const exEnd=i-offset, exStart=exEnd-exitLen+1;
+    if(exStart>=0 && exEnd>=0){
+      exitLong=Infinity; exitShort=-Infinity;
+      for(let j=exStart;j<=exEnd;j++){
+        if(bars[j].l<exitLong)exitLong=bars[j].l;
+        if(bars[j].h>exitShort)exitShort=bars[j].h;
+      }
+    }
+    rows.push({i:i+1,h:bars[i].h,l:bars[i].l,c:bars[i].c,upper,lower,mid,width,widthPct,pos,prevU,prevL,exitLong,exitShort});
+  }
+  return rows;
+}
+function calc(){
+  const len=Math.max(2,Math.min(200,Math.round(parseFloat(document.getElementById('len').value)||20)));
+  const exitLen=Math.max(2,Math.min(200,Math.round(parseFloat(document.getElementById('exitLen').value)||10)));
+  const offset=parseInt(document.getElementById('offset').value,10)===1?1:0;
+  const {bars,closeOnly}=parseBars(document.getElementById('bars').value);
+  const out=document.getElementById('out');
+  const need=len+offset;
+  if(bars.length<need){
+    out.innerHTML='<p style="color:#b42318"><b>Need at least '+need+' candles</b> for length '+len+(offset?' with offset 1':'')+' (found '+bars.length+').</p>';
+    return;
+  }
+  const rows=computeDC(bars,len,exitLen,offset);
+  const last=rows[rows.length-1];
+  const distUpperPct=((last.upper-last.c)/last.c)*100;
+  const distLowerPct=((last.c-last.lower)/last.c)*100;
+
+  let badge='<span class="pill mid">Inside Channel</span>';
+  if(isFinite(last.prevU) && last.c>last.prevU){
+    badge='<span class="pill up">Close Breakout Above Prior '+len+'-Bar High (+'+((last.c-last.prevU)/last.prevU*100).toFixed(2)+'%)</span>';
+  }else if(isFinite(last.prevL) && last.c<last.prevL){
+    badge='<span class="pill dn">Close Breakdown Below Prior '+len+'-Bar Low (−'+((last.prevL-last.c)/last.prevL*100).toFixed(2)+'%)</span>';
+  }else if(isFinite(last.prevU) && last.h>last.prevU){
+    badge='<span class="pill sq">Intrabar High Breakout (Closed Inside)</span>';
+  }else if(isFinite(last.prevL) && last.l<last.prevL){
+    badge='<span class="pill sq">Intrabar Low Breakdown (Closed Inside)</span>';
+  }else if(last.c>=last.mid){
+    badge='<span class="pill up">Upper Half (Above Midline)</span>';
+  }else{
+    badge='<span class="pill dn">Lower Half (Below Midline)</span>';
+  }
+
+  const closeWarn=closeOnly?'<p class="d" style="color:#945800">Note: Closes-only input detected — High and Low were set equal to Close. Paste High, Low, Close for full intraday Donchian extremes.</p>':'';
+  let exitHtml='';
+  if(isFinite(last.exitLong) && isFinite(last.exitShort)){
+    exitHtml='<p style="margin:8px 0"><b>Turtle Exit Channel ('+exitLen+'-bar):</b> Long Exit (Lowest Low) = <b>'+fmt(last.exitLong)+'</b> ('+(((last.c-last.exitLong)/last.c)*100).toFixed(2)+'% below close) · Short Exit (Highest High) = <b>'+fmt(last.exitShort)+'</b> ('+(((last.exitShort-last.c)/last.c)*100).toFixed(2)+'% above close)</p>';
+  }
+
+  let tbl='<table><thead><tr><th>Bar</th><th>High</th><th>Low</th><th>Close</th><th>Lower DC</th><th>Middle DC</th><th>Upper DC</th><th>Width %</th><th>Pos %</th><th>Status</th></tr></thead><tbody>';
+  const show=rows.slice(Math.max(need-1,rows.length-12));
+  for(const r of show){
+    let st=r.c>=r.mid?'Upper Half':'Lower Half';
+    if(isFinite(r.prevU) && r.c>r.prevU)st='Breakout ↑';
+    else if(isFinite(r.prevL) && r.c<r.prevL)st='Breakdown ↓';
+    tbl+='<tr><td>'+r.i+'</td><td>'+fmt(r.h)+'</td><td>'+fmt(r.l)+'</td><td>'+fmt(r.c)+'</td><td>'+fmt(r.lower)+'</td><td><b>'+fmt(r.mid)+'</b></td><td>'+fmt(r.upper)+'</td><td>'+(isFinite(r.widthPct)?r.widthPct.toFixed(2)+'%':'—')+'</td><td>'+(isFinite(r.pos)?r.pos.toFixed(1)+'%':'—')+'</td><td>'+st+'</td></tr>';
+  }
+  tbl+='</tbody></table>';
+
+  out.innerHTML=closeWarn
+    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0">'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Upper Band ('+len+'H)</div><div class="big">'+fmt(last.upper)+'</div><div class="d">'+(distUpperPct>=0?'+'+distUpperPct.toFixed(2)+'% to upper':Math.abs(distUpperPct).toFixed(2)+'% above')+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Middle Band</div><div class="big" style="color:#1b2a41">'+fmt(last.mid)+'</div><div class="d">Position: '+(isFinite(last.pos)?last.pos.toFixed(1)+'%':'—')+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Lower Band ('+len+'L)</div><div class="big" style="color:#b42318">'+fmt(last.lower)+'</div><div class="d">'+(distLowerPct>=0?distLowerPct.toFixed(2)+'% cushion':Math.abs(distLowerPct).toFixed(2)+'% below')+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Channel Width</div><div class="big" style="color:#344054">'+fmt(last.width)+'</div><div class="d">'+(isFinite(last.widthPct)?last.widthPct.toFixed(2)+'% of mid':'—')+'</div></div>'
+    +'</div>'
+    +'<p style="margin:8px 0"><b>Latest Close ('+fmt(last.c)+'):</b> '+badge+'</p>'
+    +exitHtml
+    +'<h3 style="margin:14px 0 6px">Recent '+show.length+' bars</h3>'+tbl;
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
