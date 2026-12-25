@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCI Calculator — Commodity Channel Index (HLC3, Mean Deviation &amp; ±100 Zones)</title><meta name="description" content="Free Commodity Channel Index (CCI) calculator: paste highs, lows and closes to compute TradingView-compatible N-period CCI, Typical Price (HLC3), SMA, Mean Deviation, ±100/±200 breakout zones, crossovers and exact next-bar target prices."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/cci-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="CCI Calculator — Commodity Channel Index (HLC3, Mean Deviation &amp; ±100 Zones)"><meta property="og:description" content="Free Commodity Channel Index (CCI) calculator: paste highs, lows and closes to compute TradingView-compatible N-period CCI, Typical Price (HLC3), SMA, Mean Deviation, ±100/±200 breakout zones, crossovers and exact next-bar target prices."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/cci-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"CCI Calculator — Commodity Channel Index (HLC3, Mean Deviation and ±100 Zones)","description":"Free Commodity Channel Index (CCI) calculator: paste highs, lows and closes to compute TradingView-compatible N-period CCI, Typical Price (HLC3), SMA, Mean Deviation, ±100/±200 breakout zones, crossovers and exact next-bar target prices.","url":"https://barood-labs.github.io/crypto-money-tools/cci-calculator.html","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"Crypto Money Tools"},"publisher":{"@type":"Organization","name":"Crypto Money Tools"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the Commodity Channel Index (CCI) calculated?","acceptedAnswer":{"@type":"Answer","text":"First compute each bar's Typical Price: TP = (High + Low + Close) / 3. Next take the N-period simple moving average SMA(TP, N) and the Mean Deviation: the average of |TP - SMA| over the same N bars. Finally, CCI = (TP - SMA) / (0.015 * Mean Deviation)."}},{"@type":"Question","name":"Why does the CCI formula use the 0.015 constant?","acceptedAnswer":{"@type":"Answer","text":"Donald Lambert chose 0.015 so that roughly 70% to 80% of CCI values fall between -100 and +100 in normal markets, making moves outside ±100 stand out as unusually strong momentum or overextension."}},{"@type":"Question","name":"What do CCI +100, 0, and -100 levels mean?","acceptedAnswer":{"@type":"Answer","text":"Readings above +100 signal strong upside momentum or overbought conditions; readings below -100 signal strong downside momentum or oversold conditions. Crosses of the zero line show price moving above or below its N-period average Typical Price."}},{"@type":"Question","name":"How is CCI different from RSI and Stochastic?","acceptedAnswer":{"@type":"Answer","text":"RSI and Stochastic are bounded between 0 and 100. CCI is unbounded, measuring how far Typical Price is from its moving average in units of Mean Deviation, so strong crypto or futures breakouts can push CCI above +200 or below -200."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>CCI Calculator (Commodity Channel Index)</h1>
+<p>Paste candle <b>High, Low, Close</b> rows (oldest first, one per line — or single closing prices as a fallback) to calculate <b>TradingView-compatible CCI</b>: Typical Price (HLC3), N-period SMA, Mean Deviation, ±100/±200 momentum zones, latest crossovers, and the exact next-bar Typical Price needed to reach +100, 0, or −100. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>CCI Length (N)<br><input id="len" type="number" min="2" max="200" step="1" value="20"></label>
+  <label>Threshold (±)<br><input id="thr" type="number" min="20" max="500" step="10" value="100"></label>
+  <label>Constant (k)<br><input id="konst" type="number" min="0.001" max="0.1" step="0.001" value="0.015"></label>
+  <label>Price Source<br><select id="src" style="width:168px"><option value="hlc3">HLC3 (TV Default)</option><option value="close">Close Only</option></select></label>
+</div>
+<div class="noprint" style="margin:6px 0 10px">
+  <span class="d">Presets:</span>
+  <button type="button" class="sec" onclick="preset(20,100)">Standard (20 / ±100)</button>
+  <button type="button" class="sec" onclick="preset(14,100)">Fast Swing (14 / ±100)</button>
+  <button type="button" class="sec" onclick="preset(50,100)">Trend Filter (50 / ±100)</button>
+  <button type="button" class="sec" onclick="preset(20,200)">Extreme (20 / ±200)</button>
+</div>
+<label style="display:block;margin:6px 0">Candle data (one bar per line: <code>High, Low, Close</code> — oldest first; single prices also work)<br>
+<textarea id="data">89200, 87800, 88650
+89850, 88300, 89400
+90400, 89050, 89950
+90100, 88700, 89150
+89600, 88200, 88900
+90500, 88800, 90250
+91400, 89900, 91100
+92100, 90650, 91650
+91900, 90400, 90800
+91300, 89850, 90300
+90900, 89400, 90650
+91800, 90350, 91500
+92600, 91200, 92250
+93100, 91700, 92400
+92800, 91300, 91950
+92400, 90950, 91450
+92150, 90700, 91850
+93200, 91600, 92900
+94100, 92550, 93750
+94850, 93300, 94400
+95400, 93900, 94950
+95100, 93600, 94150
+94600, 93100, 93800
+95250, 93650, 94850
+96300, 94500, 95900
+97200, 95400, 96850</textarea></label>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate CCI</button>
+  <button type="button" class="sec" onclick="loadSample()">Load sample data</button>
+  <button type="button" class="sec" onclick="document.getElementById('data').value='';calc()">Clear</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+
+<h2>How the CCI formula works</h2>
+<p>Donald Lambert's Commodity Channel Index measures how far a bar's <b>Typical Price</b> sits from its N-period simple moving average, scaled by the average absolute deviation over the same window:</p>
+<ul>
+<li><code>TP = (High + Low + Close) / 3</code> (or <code>Close</code> if you select Close Only)</li>
+<li><code>SMA(TP, N) = (TP₁ + TP₂ + … + TPₙ) / N</code></li>
+<li><code>Mean Deviation = (|TP₁ − SMA| + … + |TPₙ − SMA|) / N</code></li>
+<li><code>CCI = (TP − SMA) / (0.015 × Mean Deviation)</code></li>
+</ul>
+<p>Because Mean Deviation is used instead of standard deviation, CCI matches TradingView's built-in <code>ta.cci(hlc3, 20)</code> output exactly.</p>
+
+<h2>Related tools</h2>
+<p>Compare momentum with the <a href="rsi-calculator.html">RSI calculator</a>, <a href="stochastic-oscillator-calculator.html">Stochastic Oscillator calculator</a>, and <a href="macd-calculator.html">MACD calculator</a>, measure trend strength with the <a href="adx-calculator.html">ADX calculator</a>, check breakout bands with the <a href="donchian-channel-calculator.html">Donchian Channel calculator</a> and <a href="bollinger-bands-calculator.html">Bollinger Bands calculator</a>, and size your trade with the <a href="position-size-calculator.html">position size calculator</a>.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How is the Commodity Channel Index (CCI) calculated?</h3>
+<p>Compute each bar's Typical Price <code>TP = (High + Low + Close) / 3</code>, take the N-period SMA of TP, calculate the Mean Deviation of TP around that SMA, and divide <code>(TP − SMA)</code> by <code>0.015 × Mean Deviation</code>.</p>
+<h3>Why does the CCI formula use the 0.015 constant?</h3>
+<p>Lambert selected <code>0.015</code> so roughly 70%–80% of normal CCI values stay between <code>−100</code> and <code>+100</code>, making readings outside that band stand out as strong breakouts or overextended swings.</p>
+<h3>What do CCI +100, 0, and −100 levels mean?</h3>
+<p>Above <code>+100</code> marks strong bullish momentum (or overbought in range-bound markets); below <code>−100</code> marks strong bearish momentum (or oversold). Crossing <code>0</code> means Typical Price moved above or below its N-period average.</p>
+<h3>How is CCI different from RSI and Stochastic?</h3>
+<p>Unlike <a href="rsi-calculator.html">RSI</a> and <a href="stochastic-oscillator-calculator.html">Stochastic</a> (bounded 0–100), CCI is unbounded. During strong crypto or futures breakouts, CCI can reach +200 or −200 and beyond, helping distinguish trend accelerations from ordinary noise.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>
+const SAMPLE = document.getElementById('data').value;
+function fmt(n){
+  if(!isFinite(n))return '—';
+  const a=Math.abs(n);
+  if(a>=1000)return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(a>=1)return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4});
+  return n.toLocaleString(undefined,{minimumFractionDigits:4,maximumFractionDigits:6});
+}
+function preset(n,t){
+  document.getElementById('len').value=n;
+  document.getElementById('thr').value=t;
+  calc();
+}
+function loadSample(){
+  document.getElementById('data').value=SAMPLE;
+  calc();
+}
+function parseRows(raw){
+  const rows=[];
+  for(const line of raw.split(/\r?\n/)){
+    const t=line.trim();
+    if(!t)continue;
+    const nums=(t.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number).filter(isFinite);
+    if(nums.length>=3){
+      const h=nums[0],l=nums[1],c=nums[2];
+      rows.push({h:Math.max(h,l,c),l:Math.min(h,l,c),c});
+    }else if(nums.length===2){
+      const h=Math.max(nums[0],nums[1]),l=Math.min(nums[0],nums[1]);
+      rows.push({h,l,c:(h+l)/2});
+    }else if(nums.length===1){
+      rows.push({h:nums[0],l:nums[0],c:nums[0]});
+    }
+  }
+  return rows;
+}
+function cciForWindow(tps,k){
+  const n=tps.length;
+  const sma=tps.reduce((a,b)=>a+b,0)/n;
+  const md=tps.reduce((a,b)=>a+Math.abs(b-sma),0)/n;
+  const cur=tps[n-1];
+  const cci=md===0?0:(cur-sma)/(k*md);
+  return {sma,md,cci};
+}
+function solveNextTp(prevTps,targetCci,k){
+  if(prevTps.length<1)return NaN;
+  const meanPrev=prevTps.reduce((a,b)=>a+b,0)/prevTps.length;
+  if(targetCci===0)return meanPrev;
+  const spread=Math.max(1e-6,prevTps.reduce((a,b)=>a+Math.abs(b-meanPrev),0)/prevTps.length,Math.abs(meanPrev)*0.02);
+  let lo=meanPrev,hi=meanPrev;
+  const f=(x)=>cciForWindow(prevTps.concat([x]),k).cci-targetCci;
+  if(targetCci>0){
+    hi=meanPrev+spread;
+    let guard=0;
+    while(f(hi)<0&&guard++<60)hi=meanPrev+(hi-meanPrev)*2;
+    if(f(hi)<0)return NaN;
+  }else{
+    lo=meanPrev-spread;
+    let guard=0;
+    while(f(lo)>0&&guard++<60)lo=meanPrev-(meanPrev-lo)*2;
+    if(f(lo)>0)return NaN;
+  }
+  for(let i=0;i<55;i++){
+    const mid=(lo+hi)/2;
+    if(f(mid)<0)lo=mid;else hi=mid;
+  }
+  return (lo+hi)/2;
+}
+function zoneLabel(cci,thr){
+  const ext=thr*2;
+  if(cci>=ext)return '<span class="pill sq">Extreme Overbought (&ge; +'+ext+')</span>';
+  if(cci>=thr)return '<span class="pill up">Overbought / Bullish Breakout (&ge; +'+thr+')</span>';
+  if(cci>0)return '<span class="pill mid">Bullish (0 to +'+thr+')</span>';
+  if(cci>-thr)return '<span class="pill mid">Bearish (&minus;'+thr+' to 0)</span>';
+  if(cci>-ext)return '<span class="pill dn">Oversold / Bearish Breakdown (&le; &minus;'+thr+')</span>';
+  return '<span class="pill sq">Extreme Oversold (&le; &minus;'+ext+')</span>';
+}
+function calc(){
+  const out=document.getElementById('out');
+  const len=Math.max(2,Math.min(200,Math.round(parseFloat(document.getElementById('len').value)||20)));
+  const thr=Math.max(10,Math.round(parseFloat(document.getElementById('thr').value)||100));
+  const k=Math.max(0.0001,parseFloat(document.getElementById('konst').value)||0.015);
+  const src=document.getElementById('src').value;
+  const rows=parseRows(document.getElementById('data').value);
+  if(rows.length<len){
+    out.innerHTML='<p class="d">Paste at least <b>'+len+'</b> candle rows to compute a '+len+'-period CCI (currently '+rows.length+').</p>';
+    return;
+  }
+  const tps=rows.map(r=>src==='close'?r.c:(r.h+r.l+r.c)/3);
+  const series=[];
+  for(let i=0;i<rows.length;i++){
+    if(i+1<len){
+      series.push({idx:i+1,...rows[i],tp:tps[i],sma:NaN,md:NaN,cci:NaN});
+    }else{
+      const win=tps.slice(i+1-len,i+1);
+      const res=cciForWindow(win,k);
+      series.push({idx:i+1,...rows[i],tp:tps[i],...res});
+    }
+  }
+  const last=series[series.length-1];
+  const prev=series.length>=2?series[series.length-2]:null;
+  const delta=prev&&isFinite(prev.cci)?last.cci-prev.cci:NaN;
+  const crosses=[];
+  if(prev&&isFinite(prev.cci)){
+    if(prev.cci<thr&&last.cci>=thr)crosses.push('Crossed <b>above +'+thr+'</b> (bullish breakout)');
+    if(prev.cci>thr&&last.cci<=thr)crosses.push('Crossed <b>below +'+thr+'</b> (cooling from overbought)');
+    if(prev.cci>-thr&&last.cci<=-thr)crosses.push('Crossed <b>below &minus;'+thr+'</b> (bearish breakdown)');
+    if(prev.cci<-thr&&last.cci>=-thr)crosses.push('Crossed <b>above &minus;'+thr+'</b> (rebound from oversold)');
+    if(prev.cci<0&&last.cci>=0)crosses.push('Crossed <b>above 0</b> (bullish midline shift)');
+    if(prev.cci>0&&last.cci<=0)crosses.push('Crossed <b>below 0</b> (bearish midline shift)');
+  }
+  const nextPrev=tps.slice(tps.length-(len-1));
+  const tpUp=solveNextTp(nextPrev,thr,k);
+  const tpZero=solveNextTp(nextPrev,0,k);
+  const tpDn=solveNextTp(nextPrev,-thr,k);
+  const cciColor=last.cci>=thr?'#0b6e4f':last.cci<=-thr?'#b42318':'#1b2a41';
+  const show=series.slice(-12);
+  let tbl='<table><thead><tr><th>Bar</th><th>High</th><th>Low</th><th>Close</th><th>'+(src==='close'?'Close':'TP (HLC3)')+'</th><th>SMA('+len+')</th><th>Mean Dev</th><th>CCI('+len+')</th></tr></thead><tbody>';
+  for(const r of show){
+    tbl+='<tr><td>'+r.idx+'</td><td>'+fmt(r.h)+'</td><td>'+fmt(r.l)+'</td><td>'+fmt(r.c)+'</td><td>'+fmt(r.tp)+'</td><td>'+fmt(r.sma)+'</td><td>'+fmt(r.md)+'</td><td><b>'+(isFinite(r.cci)?r.cci.toFixed(2):'—')+'</b></td></tr>';
+  }
+  tbl+='</tbody></table>';
+  out.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0">'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">CCI ('+len+')</div><div class="big" style="color:'+cciColor+'">'+last.cci.toFixed(2)+'</div><div class="d">'+(isFinite(delta)?(delta>=0?'+':'')+delta.toFixed(2)+' vs prior bar':'First value')+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">'+(src==='close'?'Latest Close':'Typical Price (HLC3)')+'</div><div class="big" style="color:#1b2a41">'+fmt(last.tp)+'</div><div class="d">SMA('+len+'): '+fmt(last.sma)+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Mean Deviation</div><div class="big" style="color:#344054">'+fmt(last.md)+'</div><div class="d">Constant k = '+k+'</div></div>'
+    +'<div style="background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:10px"><div class="d">Distance from SMA</div><div class="big" style="color:#1b2a41">'+(last.tp-last.sma>=0?'+':'')+fmt(last.tp-last.sma)+'</div><div class="d">'+(((last.tp-last.sma)/last.sma)*100).toFixed(2)+'% vs SMA</div></div>'
+    +'</div>'
+    +'<p style="margin:8px 0"><b>Current Zone:</b> '+zoneLabel(last.cci,thr)+(crosses.length?' · '+crosses.join('; '):'')+'</p>'
+    +'<p style="margin:8px 0" class="d"><b>Next-bar target '+(src==='close'?'Close':'Typical Price (HLC3)')+':</b> CCI = +'+thr+' at <b>'+fmt(tpUp)+'</b> · CCI = 0 at <b>'+fmt(tpZero)+'</b> · CCI = &minus;'+thr+' at <b>'+fmt(tpDn)+'</b></p>'
+    +'<h3 style="margin:14px 0 6px">Recent '+show.length+' bars</h3>'+tbl;
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
