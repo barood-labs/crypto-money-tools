@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Williams %R Calculator — Overbought/Oversold Zones, Signal Line &amp; Target Prices</title><meta name="description" content="Free Williams %R calculator: paste highs, lows and closes to compute TradingView-compatible N-period Williams %R (-100 to 0), overbought/oversold zones (-20/-80), signal SMA crossovers and exact next-bar target close prices."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/williams-r-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Williams %R Calculator — Overbought/Oversold Zones, Signal Line &amp; Target Prices"><meta property="og:description" content="Free Williams %R calculator: paste highs, lows and closes to compute TradingView-compatible N-period Williams %R (-100 to 0), overbought/oversold zones (-20/-80), signal SMA crossovers and exact next-bar target close prices."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/williams-r-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Williams %R Calculator — Overbought/Oversold Zones, Signal Line and Target Prices","description":"Free Williams %R calculator: paste highs, lows and closes to compute TradingView-compatible N-period Williams %R (-100 to 0), overbought/oversold zones (-20/-80), signal SMA crossovers and exact next-bar target close prices.","url":"https://barood-labs.github.io/crypto-money-tools/williams-r-calculator.html","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Organization","name":"Crypto Money Tools"},"publisher":{"@type":"Organization","name":"Crypto Money Tools"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Williams %R calculated?","acceptedAnswer":{"@type":"Answer","text":"Williams %R compares the current close to the highest high and lowest low over the last N periods: %R = ((Highest High - Close) / (Highest High - Lowest Low)) * -100. Values range from 0 (closed at the N-bar high) down to -100 (closed at the N-bar low)."}},{"@type":"Question","name":"What do -20 and -80 mean on Williams %R?","acceptedAnswer":{"@type":"Answer","text":"Readings from 0 to -20 are considered overbought (or strong bullish momentum in an uptrend), while readings from -80 to -100 are considered oversold (or strong bearish momentum in a downtrend). Many traders wait for %R to exit the extreme zone (crossing below -20 or above -80) before acting."}},{"@type":"Question","name":"How is Williams %R related to the Fast Stochastic %K?","acceptedAnswer":{"@type":"Answer","text":"Williams %R is the exact inverse of Fast Stochastic %K shifted by 100: %R = Fast %K - 100. A Fast %K reading of 85 equals a Williams %R reading of -15."}},{"@type":"Question","name":"What is the best Williams %R period for crypto and futures?","acceptedAnswer":{"@type":"Answer","text":"Larry Williams' default setting is 14 periods with -20 and -80 levels. Active scalpers often use 7 periods for faster signals, while swing and trend traders use 21 periods or widen thresholds to -10 and -90 to reduce whipsaws."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>Williams %R Calculator</h1>
+<p>Paste candle <b>High, Low, Close</b> rows (oldest first, one per line — or single closing prices as a fallback) to calculate <b>TradingView-compatible Williams %R</b> (<code>ta.wpr</code>): N-bar Highest High and Lowest Low, %R on the −100 to 0 scale, Signal SMA, overbought/oversold zones, recent crossovers, and the exact next-bar close price needed to hit −20, −50, or −80. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>Length (N)<br><input id="len" type="number" min="2" max="200" step="1" value="14"></label>
+  <label>Overbought<br><input id="ob" type="number" min="-49" max="0" step="1" value="-20"></label>
+  <label>Oversold<br><input id="os" type="number" min="-100" max="-51" step="1" value="-80"></label>
+  <label>Signal SMA<br><input id="sig" type="number" min="1" max="50" step="1" value="3"></label>
+</div>
+<div class="noprint" style="margin:6px 0 10px">
+  <span class="d">Presets:</span>
+  <button type="button" class="sec" onclick="preset(14,-20,-80,3)">Standard (14 / −20, −80)</button>
+  <button type="button" class="sec" onclick="preset(7,-20,-80,3)">Fast Scalp (7 / −20, −80)</button>
+  <button type="button" class="sec" onclick="preset(21,-20,-80,5)">Swing (21 / −20, −80)</button>
+  <button type="button" class="sec" onclick="preset(14,-10,-90,3)">Strict Extreme (14 / −10, −90)</button>
+</div>
+<label style="display:block;margin:6px 0">Candle data (one bar per line: <code>High, Low, Close</code> — oldest first; single prices also work)<br>
+<textarea id="data">89200, 87800, 88650
+89850, 88300, 89400
+90400, 89050, 89950
+90100, 88700, 89150
+89600, 88200, 88900
+90500, 88800, 90250
+91400, 89900, 91100
+92100, 90650, 91650
+91900, 90400, 90800
+91300, 89850, 90300
+90900, 89400, 90650
+91800, 90350, 91500
+92600, 91200, 92250
+93100, 91700, 92400
+92800, 91300, 91950
+92400, 90950, 91450
+92150, 90700, 91850
+93200, 91600, 92900
+94100, 92550, 93750
+94850, 93300, 94400</textarea></label>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate Williams %R</button>
+  <button type="button" class="sec" onclick="loadSample()">Load sample data</button>
+  <button type="button" class="sec" onclick="document.getElementById('data').value='';calc()">Clear</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+
+<h2>How Williams %R works</h2>
+<p>Developed by Larry Williams, <b>Williams %R</b> measures where the latest close sits inside the highest-high to lowest-low range of the last <i>N</i> bars:</p>
+<p><code>%R = ((Highest High<sub>N</sub> − Close) / (Highest High<sub>N</sub> − Lowest Low<sub>N</sub>)) × −100</code></p>
+<ul>
+  <li><b>0 to −20 (Overbought / Strong Bullish Momentum):</b> Price is closing near the top of its N-bar range. In strong crypto or futures uptrends, %R can stay above −20 for many bars; a drop back below −20 often signals fading momentum.</li>
+  <li><b>−20 to −80 (Neutral):</b> Mid-range action. Crossing above or below <b>−50</b> shows whether buyers or sellers control the upper half of the recent range.</li>
+  <li><b>−80 to −100 (Oversold / Strong Bearish Momentum):</b> Price is closing near the bottom of its N-bar range. A turn back above −80 is a classic mean-reversion trigger when aligned with higher-timeframe support.</li>
+</ul>
+
+<h2>Related tools</h2>
+<p>Compare momentum with the <a href="stochastic-oscillator-calculator.html">Stochastic Oscillator calculator</a>, <a href="rsi-calculator.html">RSI calculator</a>, <a href="cci-calculator.html">CCI calculator</a>, and <a href="macd-calculator.html">MACD calculator</a>, measure trend strength with the <a href="adx-calculator.html">ADX calculator</a>, check breakout levels with the <a href="donchian-channel-calculator.html">Donchian Channel calculator</a>, and size your trade with the <a href="position-size-calculator.html">position size calculator</a>.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How is Williams %R calculated?</h3>
+<p>Find the highest high (<code>HH</code>) and lowest low (<code>LL</code>) over the last <code>N</code> bars, then compute <code>((HH − Close) / (HH − LL)) × −100</code>. Values run from <code>0</code> (closed at the N-bar high) down to <code>−100</code> (closed at the N-bar low).</p>
+<h3>What do −20 and −80 mean on Williams %R?</h3>
+<p>Above <code>−20</code> is the overbought / strong bullish zone; below <code>−80</code> is the oversold / strong bearish zone. Because %R can hug extremes during trends, many traders wait for a cross back out of the zone (below −20 or above −80) rather than fading the first touch.</p>
+<h3>How is Williams %R related to Fast Stochastic %K?</h3>
+<p>Williams %R is mathematically identical to Fast Stochastic %K minus 100 (<code>%R = %K − 100</code>). A Fast %K of 85 is a Williams %R of −15.</p>
+<h3>What is the best Williams %R period for crypto and futures?</h3>
+<p><code>14</code> periods with <code>−20 / −80</code> is the classic default. Use <code>7</code> for faster intraday scalping, or <code>21</code> (or <code>−10 / −90</code> thresholds) to filter noise on volatile coins.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>
+const SAMPLE = `89200, 87800, 88650
+89850, 88300, 89400
+90400, 89050, 89950
+90100, 88700, 89150
+89600, 88200, 88900
+90500, 88800, 90250
+91400, 89900, 91100
+92100, 90650, 91650
+91900, 90400, 90800
+91300, 89850, 90300
+90900, 89400, 90650
+91800, 90350, 91500
+92600, 91200, 92250
+93100, 91700, 92400
+92800, 91300, 91950
+92400, 90950, 91450
+92150, 90700, 91850
+93200, 91600, 92900
+94100, 92550, 93750
+94850, 93300, 94400`;
+
+function fmt(x, d = 2) {
+  if (!isFinite(x)) return '—';
+  const abs = Math.abs(x);
+  const dec = d !== null ? d : (abs >= 1000 ? 2 : abs >= 1 ? 4 : 6);
+  return x.toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function fmtP(x) { return fmt(x, null); }
+
+function parseBars(text) {
+  const bars = [];
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const nums = line.split(/[,;\t\s]+/).map(s => parseFloat(s.replace(/[^0-9.eE+-]/g, ''))).filter(n => isFinite(n));
+    if (nums.length >= 3) {
+      const h = Math.max(nums[0], nums[1], nums[2]);
+      const l = Math.min(nums[0], nums[1], nums[2]);
+      const c = nums[2];
+      bars.push({ h, l, c });
+    } else if (nums.length === 1) {
+      bars.push({ h: nums[0], l: nums[0], c: nums[0] });
+    }
+  }
+  return bars;
+}
+
+function zoneInfo(w, ob, os) {
+  if (w >= ob) return { label: 'Overbought / Strong Bull', cls: 'up' };
+  if (w <= os) return { label: 'Oversold / Strong Bear', cls: 'dn' };
+  if (w >= -50) return { label: 'Upper Neutral', cls: 'mid' };
+  return { label: 'Lower Neutral', cls: 'mid' };
+}
+
+function preset(n, ob, os, sig) {
+  document.getElementById('len').value = n;
+  document.getElementById('ob').value = ob;
+  document.getElementById('os').value = os;
+  document.getElementById('sig').value = sig;
+  calc();
+}
+function loadSample() {
+  document.getElementById('data').value = SAMPLE;
+  calc();
+}
+
+function calc() {
+  const out = document.getElementById('out');
+  const N = Math.max(2, Math.min(200, parseInt(document.getElementById('len').value, 10) || 14));
+  let ob = parseFloat(document.getElementById('ob').value);
+  let os = parseFloat(document.getElementById('os').value);
+  const sigN = Math.max(1, Math.min(50, parseInt(document.getElementById('sig').value, 10) || 3));
+  if (!isFinite(ob)) ob = -20;
+  if (!isFinite(os)) os = -80;
+  if (ob <= os) { ob = -20; os = -80; }
+
+  const bars = parseBars(document.getElementById('data').value);
+  if (bars.length < N) {
+    out.innerHTML = '<p class="d">Enter at least <b>' + N + '</b> bars (currently ' + bars.length + ') to calculate ' + N + '-period Williams %R.</p>';
+    return;
+  }
+
+  const rows = [];
+  for (let i = 0; i < bars.length; i++) {
+    let hh = null, ll = null, wpr = null, sig = null;
+    if (i >= N - 1) {
+      hh = -Infinity; ll = Infinity;
+      for (let j = i - N + 1; j <= i; j++) {
+        if (bars[j].h > hh) hh = bars[j].h;
+        if (bars[j].l < ll) ll = bars[j].l;
+      }
+      wpr = (hh === ll) ? -50 : ((hh - bars[i].c) / (hh - ll)) * -100;
+      if (rows.length >= N - 1 + sigN - 1) {
+        let sum = wpr;
+        for (let k = 1; k < sigN; k++) sum += rows[i - k].wpr;
+        sig = sum / sigN;
+      }
+    }
+    rows.push({ idx: i + 1, ...bars[i], hh, ll, wpr, sig });
+  }
+
+  const last = rows[rows.length - 1];
+  const prev = rows.length >= 2 && rows[rows.length - 2].wpr !== null ? rows[rows.length - 2] : null;
+  const z = zoneInfo(last.wpr, ob, os);
+
+  // Latest crossover check
+  let cross = 'No threshold cross on the latest bar.';
+  if (prev) {
+    const events = [];
+    if (prev.wpr < ob && last.wpr >= ob) events.push('Entered Overbought (crossed above ' + ob + ')');
+    else if (prev.wpr >= ob && last.wpr < ob) events.push('Exited Overbought (crossed below ' + ob + ' — bearish trigger)');
+    if (prev.wpr > os && last.wpr <= os) events.push('Entered Oversold (crossed below ' + os + ')');
+    else if (prev.wpr <= os && last.wpr > os) events.push('Exited Oversold (crossed above ' + os + ' — bullish trigger)');
+    if (prev.wpr < -50 && last.wpr >= -50) events.push('Crossed above −50 midline');
+    else if (prev.wpr >= -50 && last.wpr < -50) events.push('Crossed below −50 midline');
+    if (prev.sig !== null && last.sig !== null) {
+      if (prev.wpr <= prev.sig && last.wpr > last.sig) events.push('%R crossed above Signal SMA(' + sigN + ')');
+      else if (prev.wpr >= prev.sig && last.wpr < last.sig) events.push('%R crossed below Signal SMA(' + sigN + ')');
+    }
+    if (events.length) cross = events.join(' · ');
+  }
+
+  // Next-bar target closes using prior N-1 bars' HH and LL
+  let hhPrev = -Infinity, llPrev = Infinity;
+  for (let j = bars.length - (N - 1); j < bars.length; j++) {
+    if (bars[j].h > hhPrev) hhPrev = bars[j].h;
+    if (bars[j].l < llPrev) llPrev = bars[j].l;
+  }
+  const rngPrev = hhPrev - llPrev;
+  const targetClose = (w) => hhPrev + (w / 100) * rngPrev;
+  const tOb = targetClose(ob), tMid = targetClose(-50), tOs = targetClose(os);
+  const deltaStr = (p) => {
+    const pct = ((p - last.c) / last.c) * 100;
+    return (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+  };
+
+  const recent = rows.slice(-12);
+  let tableRows = '';
+  for (const r of recent) {
+    const rz = r.wpr !== null ? zoneInfo(r.wpr, ob, os) : null;
+    tableRows += '<tr><td>' + r.idx + '</td><td>' + fmtP(r.h) + '</td><td>' + fmtP(r.l) + '</td><td>' + fmtP(r.c) + '</td><td>' + (r.hh !== null ? fmtP(r.hh) : '—') + '</td><td>' + (r.ll !== null ? fmtP(r.ll) : '—') + '</td><td><b>' + (r.wpr !== null ? fmt(r.wpr, 2) : '—') + '</b></td><td>' + (r.sig !== null ? fmt(r.sig, 2) : '—') + '</td><td>' + (rz ? '<span class="pill ' + rz.cls + '">' + rz.label + '</span>' : '—') + '</td></tr>';
+  }
+
+  out.innerHTML =
+    '<div>Latest Williams %R(' + N + '): <span class="big">' + fmt(last.wpr, 2) + '</span> <span class="pill ' + z.cls + '">' + z.label + '</span>' +
+    (last.sig !== null ? ' &nbsp;·&nbsp; Signal SMA(' + sigN + '): <b>' + fmt(last.sig, 2) + '</b>' : '') + '</div>' +
+    '<p class="d" style="margin:6px 0">Latest bar: Close <b>' + fmtP(last.c) + '</b> inside ' + N + '-bar range <b>' + fmtP(last.ll) + '</b> – <b>' + fmtP(last.hh) + '</b> (Fast Stochastic %K equivalent: <b>' + fmt(last.wpr + 100, 2) + '</b>).<br>Signal check: ' + cross + '</p>' +
+    '<table><tr><th>Next-Bar Target %R</th><th>Required Close (within prior ' + (N - 1) + '-bar range)</th><th>Move from Latest Close</th></tr>' +
+    '<tr><td>Overbought (' + ob + ')</td><td><b>' + fmtP(tOb) + '</b></td><td>' + deltaStr(tOb) + '</td></tr>' +
+    '<tr><td>Midline (−50)</td><td><b>' + fmtP(tMid) + '</b></td><td>' + deltaStr(tMid) + '</td></tr>' +
+    '<tr><td>Oversold (' + os + ')</td><td><b>' + fmtP(tOs) + '</b></td><td>' + deltaStr(tOs) + '</td></tr></table>' +
+    '<p class="d">Targets assume the next bar stays inside the prior ' + (N - 1) + '-bar high/low (' + fmtP(llPrev) + ' – ' + fmtP(hhPrev) + '). A new high sets %R toward 0; a new low sets %R toward −100.</p>' +
+    '<table><tr><th>Bar</th><th>High</th><th>Low</th><th>Close</th><th>' + N + '-Bar High</th><th>' + N + '-Bar Low</th><th>%R</th><th>Signal</th><th>Zone</th></tr>' + tableRows + '</table>';
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
