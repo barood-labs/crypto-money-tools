@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money Flow Index (MFI) Calculator — Volume-Weighted RSI, 80/20 Zones &amp; Divergence</title><meta name="description" content="Free Money Flow Index (MFI) calculator: paste highs, lows, closes and volume to compute the TradingView-compatible N-period MFI (0-100), positive and negative money flow, money ratio, 80/20 overbought/oversold zones, signal SMA and a simple divergence check."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/money-flow-index-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Money Flow Index (MFI) Calculator — Volume-Weighted RSI, 80/20 Zones &amp; Divergence"><meta property="og:description" content="Free Money Flow Index (MFI) calculator: paste highs, lows, closes and volume to compute the TradingView-compatible N-period MFI (0-100), positive and negative money flow, money ratio, 80/20 overbought/oversold zones, signal SMA and a simple divergence check."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/money-flow-index-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Money Flow Index (MFI) Calculator — Volume-Weighted RSI, 80/20 Zones and Divergence", "description": "Free Money Flow Index (MFI) calculator: paste highs, lows, closes and volume to compute the TradingView-compatible N-period MFI (0-100), positive and negative money flow, money ratio, 80/20 overbought/oversold zones, signal SMA and a simple divergence check.", "url": "https://barood-labs.github.io/crypto-money-tools/money-flow-index-calculator.html", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Crypto Money Tools"}, "publisher": {"@type": "Organization", "name": "Crypto Money Tools"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the Money Flow Index calculated?", "acceptedAnswer": {"@type": "Answer", "text": "MFI starts with the Typical Price (High + Low + Close) / 3 and Raw Money Flow = Typical Price × Volume. If the typical price is higher than the previous bar, that raw money flow is positive; if lower, it is negative. Money Flow Ratio = (sum of positive money flow over N bars) / (sum of negative money flow over N bars), and MFI = 100 − 100 / (1 + Money Flow Ratio)."}}, {"@type": "Question", "name": "What do 80 and 20 mean on the MFI?", "acceptedAnswer": {"@type": "Answer", "text": "MFI runs from 0 to 100. Readings of 80 or higher are commonly treated as overbought and readings of 20 or lower as oversold. Some traders use 90 and 10 for stricter signals on volatile crypto markets."}}, {"@type": "Question", "name": "How is MFI different from RSI?", "acceptedAnswer": {"@type": "Answer", "text": "RSI compares the size of up closes and down closes. MFI uses the same 0-100 idea but weights each move by volume, so it is often called the volume-weighted RSI. A price move on heavy volume changes MFI more than the same move on light volume."}}, {"@type": "Question", "name": "What is an MFI divergence?", "acceptedAnswer": {"@type": "Answer", "text": "A bearish divergence happens when price makes a higher high but MFI makes a lower high, suggesting buying pressure is fading. A bullish divergence happens when price makes a lower low but MFI makes a higher low. Divergences are warnings, not guarantees."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>Money Flow Index (MFI) Calculator</h1>
+<p>Paste candle <b>High, Low, Close, Volume</b> rows (oldest first, one per line) to calculate the <b>TradingView-compatible Money Flow Index</b> (<code>ta.mfi</code>): Typical Price, positive and negative money flow, Money Flow Ratio, MFI on the 0–100 scale, Signal SMA, 80/20 overbought/oversold zones, recent crossovers, a simple divergence check, and next-bar MFI scenarios. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>Length (N)<br><input id="len" type="number" min="2" max="200" step="1" value="14"></label>
+  <label>Overbought<br><input id="ob" type="number" min="51" max="100" step="1" value="80"></label>
+  <label>Oversold<br><input id="os" type="number" min="0" max="49" step="1" value="20"></label>
+  <label>Signal SMA<br><input id="sig" type="number" min="1" max="50" step="1" value="3"></label>
+</div>
+<div class="noprint" style="margin:6px 0 10px">
+  <span class="d">Presets:</span>
+  <button type="button" class="sec" onclick="preset(14,80,20,3)">Standard (14 / 80, 20)</button>
+  <button type="button" class="sec" onclick="preset(7,80,20,3)">Fast Scalp (7 / 80, 20)</button>
+  <button type="button" class="sec" onclick="preset(21,80,20,5)">Swing (21 / 80, 20)</button>
+  <button type="button" class="sec" onclick="preset(14,90,10,3)">Strict Extreme (14 / 90, 10)</button>
+</div>
+<label style="display:block;margin:6px 0">Candle data (one bar per line: <code>High, Low, Close, Volume</code> — oldest first)<br>
+<textarea id="data">89200, 87800, 88650, 1820
+89850, 88300, 89400, 2150
+90400, 89050, 89950, 1980
+90100, 88700, 89150, 1640
+89600, 88200, 88900, 1510
+90500, 88800, 90250, 2360
+91400, 89900, 91100, 2780
+92100, 90650, 91650, 3120
+91900, 90400, 90800, 2050
+91300, 89850, 90300, 1890
+90900, 89400, 90650, 1720
+91800, 90350, 91500, 2440
+92600, 91200, 92250, 2890
+93100, 91700, 92400, 3050
+92800, 91300, 91950, 1980
+92400, 90950, 91450, 1760
+92150, 90700, 91850, 1690
+93200, 91600, 92900, 2950
+94100, 92550, 93750, 3380
+94850, 93300, 94400, 3610</textarea></label>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate MFI</button>
+  <button type="button" class="sec" onclick="loadSample()">Load sample data</button>
+  <button type="button" class="sec" onclick="document.getElementById('data').value='';calc()">Clear</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+
+<h2>How the Money Flow Index works</h2>
+<p>Created by Gene Quong and Avrum Soudack, the <b>Money Flow Index</b> measures buying and selling pressure using both price and volume:</p>
+<p><code>Typical Price = (High + Low + Close) / 3</code><br>
+<code>Raw Money Flow = Typical Price × Volume</code><br>
+<code>Money Flow Ratio = Positive Money Flow<sub>N</sub> / Negative Money Flow<sub>N</sub></code><br>
+<code>MFI = 100 − 100 / (1 + Money Flow Ratio)</code></p>
+<ul>
+  <li><b>80 to 100 (Overbought):</b> Most of the recent money flow came on bars where the typical price rose. In strong crypto uptrends MFI can stay high; a drop back below 80 is often watched as fading buying pressure.</li>
+  <li><b>20 to 80 (Neutral):</b> Crossing <b>50</b> shows whether positive or negative money flow is larger over the last N bars.</li>
+  <li><b>0 to 20 (Oversold):</b> Most of the recent money flow came on bars where the typical price fell. A turn back above 20 is a classic mean-reversion watch level when it lines up with support.</li>
+</ul>
+<p>Because volume is part of the formula, MFI can disagree with price-only oscillators such as RSI. When price makes a new high but MFI does not, traders call it a bearish divergence; the reverse is a bullish divergence. A divergence does not predict where the price goes next.</p>
+
+<h2>Related tools</h2>
+<p>Compare price-only momentum with the <a href="rsi-calculator.html">RSI calculator</a>, <a href="williams-r-calculator.html">Williams %R calculator</a>, <a href="stochastic-oscillator-calculator.html">Stochastic Oscillator calculator</a> and <a href="cci-calculator.html">CCI calculator</a>, check volume-weighted price with the <a href="vwap-calculator.html">VWAP calculator</a>, measure trend strength with the <a href="adx-calculator.html">ADX calculator</a>, and size your trade with the <a href="position-size-calculator.html">position size calculator</a>.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How is the Money Flow Index calculated?</h3>
+<p>MFI starts with the Typical Price <code>(High + Low + Close) / 3</code> and Raw Money Flow = Typical Price × Volume. If the typical price is higher than the previous bar, that raw money flow is positive; if lower, it is negative. Money Flow Ratio = (sum of positive money flow over N bars) / (sum of negative money flow over N bars), and MFI = 100 − 100 / (1 + Money Flow Ratio).</p>
+<h3>What do 80 and 20 mean on the MFI?</h3>
+<p>MFI runs from 0 to 100. Readings of 80 or higher are commonly treated as overbought and readings of 20 or lower as oversold. Some traders use 90 and 10 for stricter signals on volatile crypto markets.</p>
+<h3>How is MFI different from RSI?</h3>
+<p>RSI compares the size of up closes and down closes. MFI uses the same 0-100 idea but weights each move by volume, so it is often called the volume-weighted RSI. A price move on heavy volume changes MFI more than the same move on light volume.</p>
+<h3>What is an MFI divergence?</h3>
+<p>A bearish divergence happens when price makes a higher high but MFI makes a lower high, suggesting buying pressure is fading. A bullish divergence happens when price makes a lower low but MFI makes a higher low. Divergences are warnings, not guarantees.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>
+const SAMPLE = `89200, 87800, 88650, 1820
+89850, 88300, 89400, 2150
+90400, 89050, 89950, 1980
+90100, 88700, 89150, 1640
+89600, 88200, 88900, 1510
+90500, 88800, 90250, 2360
+91400, 89900, 91100, 2780
+92100, 90650, 91650, 3120
+91900, 90400, 90800, 2050
+91300, 89850, 90300, 1890
+90900, 89400, 90650, 1720
+91800, 90350, 91500, 2440
+92600, 91200, 92250, 2890
+93100, 91700, 92400, 3050
+92800, 91300, 91950, 1980
+92400, 90950, 91450, 1760
+92150, 90700, 91850, 1690
+93200, 91600, 92900, 2950
+94100, 92550, 93750, 3380
+94850, 93300, 94400, 3610`;
+
+function fmt(x, d = 2) {
+  if (x === null || !isFinite(x)) return '—';
+  return x.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtP(x) {
+  if (x === null || !isFinite(x)) return '—';
+  const abs = Math.abs(x);
+  const dec = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
+  return x.toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function fmtBig(x) {
+  if (x === null || !isFinite(x)) return '—';
+  const a = Math.abs(x);
+  if (a >= 1e9) return (x / 1e9).toFixed(2) + 'B';
+  if (a >= 1e6) return (x / 1e6).toFixed(2) + 'M';
+  if (a >= 1e3) return (x / 1e3).toFixed(2) + 'K';
+  return fmt(x, 2);
+}
+
+function parseBars(text) {
+  const bars = [];
+  let skipped = 0;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const nums = line.split(/[,;\t\s]+/).map(s => parseFloat(s.replace(/[^0-9.eE+-]/g, ''))).filter(n => isFinite(n));
+    if (nums.length >= 4 && nums[3] >= 0) {
+      const h = Math.max(nums[0], nums[1], nums[2]);
+      const l = Math.min(nums[0], nums[1], nums[2]);
+      bars.push({ h, l, c: nums[2], v: nums[3] });
+    } else {
+      skipped++;
+    }
+  }
+  return { bars, skipped };
+}
+
+function zoneInfo(m, ob, os) {
+  if (m === null) return null;
+  if (m >= ob) return { label: 'Overbought', cls: 'sq' };
+  if (m <= os) return { label: 'Oversold', cls: 'dn' };
+  if (m >= 50) return { label: 'Positive flow (above 50)', cls: 'up' };
+  return { label: 'Negative flow (below 50)', cls: 'mid' };
+}
+
+function preset(n, ob, os, sig) {
+  document.getElementById('len').value = n;
+  document.getElementById('ob').value = ob;
+  document.getElementById('os').value = os;
+  document.getElementById('sig').value = sig;
+  calc();
+}
+function loadSample() {
+  document.getElementById('data').value = SAMPLE;
+  calc();
+}
+
+function mfiFrom(p, n) {
+  if (p === 0 && n === 0) return null;
+  if (n === 0) return 100;
+  if (p === 0) return 0;
+  return 100 - 100 / (1 + p / n);
+}
+
+function calc() {
+  const out = document.getElementById('out');
+  const N = parseInt(document.getElementById('len').value, 10);
+  const ob = parseFloat(document.getElementById('ob').value);
+  const os = parseFloat(document.getElementById('os').value);
+  const sigN = parseInt(document.getElementById('sig').value, 10);
+  if (!isFinite(N) || N < 2 || N > 200) { out.innerHTML = '<p class="d">Length must be a whole number from 2 to 200.</p>'; return; }
+  if (!isFinite(sigN) || sigN < 1 || sigN > 50) { out.innerHTML = '<p class="d">Signal SMA must be a whole number from 1 to 50.</p>'; return; }
+  if (!isFinite(ob) || !isFinite(os) || ob > 100 || os < 0 || ob <= 50 || os >= 50) { out.innerHTML = '<p class="d">Overbought must be above 50 (max 100) and oversold below 50 (min 0).</p>'; return; }
+
+  const parsed = parseBars(document.getElementById('data').value);
+  const bars = parsed.bars;
+  if (bars.length < N + 1) {
+    out.innerHTML = '<p class="d">Enter at least <b>' + (N + 1) + '</b> bars of <code>High, Low, Close, Volume</code> (currently ' + bars.length + ' valid bar' + (bars.length === 1 ? '' : 's') + (parsed.skipped ? '; ' + parsed.skipped + ' line(s) skipped because they had fewer than 4 numbers' : '') + ') to calculate ' + N + '-period MFI.</p>';
+    return;
+  }
+
+  const rows = [];
+  for (let i = 0; i < bars.length; i++) {
+    const b = bars[i];
+    const tp = (b.h + b.l + b.c) / 3;
+    let flow = null, pos = 0, neg = 0;
+    if (i > 0) {
+      const rmf = tp * b.v;
+      if (tp > rows[i - 1].tp) { flow = 'pos'; pos = rmf; }
+      else if (tp < rows[i - 1].tp) { flow = 'neg'; neg = rmf; }
+      else flow = 'flat';
+    }
+    rows.push({ idx: i + 1, ...b, tp, flow, pos, neg, pSum: null, nSum: null, mfi: null, sig: null });
+  }
+  for (let i = N; i < rows.length; i++) {
+    let p = 0, n = 0;
+    for (let j = i - N + 1; j <= i; j++) { p += rows[j].pos; n += rows[j].neg; }
+    rows[i].pSum = p; rows[i].nSum = n;
+    rows[i].mfi = mfiFrom(p, n);
+  }
+  for (let i = N + sigN - 1; i < rows.length; i++) {
+    let s = 0, ok = true;
+    for (let k = 0; k < sigN; k++) { if (rows[i - k].mfi === null) ok = false; else s += rows[i - k].mfi; }
+    rows[i].sig = ok ? s / sigN : null;
+  }
+
+  const last = rows[rows.length - 1];
+  const prev = rows.length >= 2 && rows[rows.length - 2].mfi !== null ? rows[rows.length - 2] : null;
+  const z = zoneInfo(last.mfi, ob, os);
+
+  let cross = 'No threshold cross on the latest bar.';
+  if (prev && last.mfi !== null && prev.mfi !== null) {
+    const events = [];
+    if (prev.mfi < ob && last.mfi >= ob) events.push('Entered overbought (crossed above ' + ob + ')');
+    else if (prev.mfi >= ob && last.mfi < ob) events.push('Left overbought (crossed below ' + ob + ')');
+    if (prev.mfi > os && last.mfi <= os) events.push('Entered oversold (crossed below ' + os + ')');
+    else if (prev.mfi <= os && last.mfi > os) events.push('Left oversold (crossed above ' + os + ')');
+    if (prev.mfi < 50 && last.mfi >= 50) events.push('Crossed above 50 (positive money flow now larger)');
+    else if (prev.mfi >= 50 && last.mfi < 50) events.push('Crossed below 50 (negative money flow now larger)');
+    if (prev.sig !== null && last.sig !== null) {
+      if (prev.mfi <= prev.sig && last.mfi > last.sig) events.push('MFI crossed above its Signal SMA(' + sigN + ')');
+      else if (prev.mfi >= prev.sig && last.mfi < last.sig) events.push('MFI crossed below its Signal SMA(' + sigN + ')');
+    }
+    if (events.length) cross = events.join(' · ');
+  }
+
+  let div = 'Not enough MFI history to compare price and MFI extremes.';
+  const firstIdx = Math.max(N, rows.length - N);
+  if (firstIdx >= 0 && rows[firstIdx].mfi !== null && last.mfi !== null) {
+    const win = rows.slice(firstIdx);
+    let hiBar = win[0], loBar = win[0], hiM = win[0], loM = win[0];
+    for (const r of win) {
+      if (r.mfi === null) continue;
+      if (r.h >= hiBar.h) hiBar = r;
+      if (r.l <= loBar.l) loBar = r;
+      if (hiM.mfi === null || r.mfi >= hiM.mfi) hiM = r;
+      if (loM.mfi === null || r.mfi <= loM.mfi) loM = r;
+    }
+    const parts = [];
+    if (hiBar.idx === last.idx && hiM.idx !== last.idx) parts.push('Possible bearish divergence: the latest bar made the highest high of the last ' + N + ' bars, but MFI peaked earlier (bar ' + hiM.idx + ', MFI ' + fmt(hiM.mfi, 2) + ').');
+    if (loBar.idx === last.idx && loM.idx !== last.idx) parts.push('Possible bullish divergence: the latest bar made the lowest low of the last ' + N + ' bars, but MFI bottomed earlier (bar ' + loM.idx + ', MFI ' + fmt(loM.mfi, 2) + ').');
+    div = parts.length ? parts.join(' ') : 'No simple divergence on the latest bar: the latest bar is not a new ' + N + '-bar price extreme that MFI failed to confirm.';
+  }
+
+  // Next-bar scenarios: the oldest bar of the current window drops out; assume the next bar's raw money flow equals the latest bar's.
+  const dropIdx = rows.length - N;
+  const drop = rows[dropIdx];
+  let keepP = 0, keepN = 0;
+  for (let j = dropIdx + 1; j < rows.length; j++) { keepP += rows[j].pos; keepN += rows[j].neg; }
+  const assumedRmf = last.tp * last.v;
+  const scenUp = mfiFrom(keepP + assumedRmf, keepN);
+  const scenDn = mfiFrom(keepP, keepN + assumedRmf);
+  const scenFlat = mfiFrom(keepP, keepN);
+
+  const recent = rows.slice(-12);
+  let tableRows = '';
+  for (const r of recent) {
+    const rz = zoneInfo(r.mfi, ob, os);
+    const fl = r.flow === 'pos' ? '<span class="pill up">+</span>' : r.flow === 'neg' ? '<span class="pill dn">−</span>' : r.flow === 'flat' ? '<span class="pill mid">0</span>' : '—';
+    tableRows += '<tr><td>' + r.idx + '</td><td>' + fmtP(r.h) + '</td><td>' + fmtP(r.l) + '</td><td>' + fmtP(r.c) + '</td><td>' + fmt(r.v, 0) + '</td><td>' + fmtP(r.tp) + '</td><td>' + fl + '</td><td><b>' + (r.mfi !== null ? fmt(r.mfi, 2) : '—') + '</b></td><td>' + (r.sig !== null ? fmt(r.sig, 2) : '—') + '</td><td>' + (rz ? '<span class="pill ' + rz.cls + '">' + rz.label + '</span>' : '—') + '</td></tr>';
+  }
+
+  const ratio = last.nSum > 0 ? last.pSum / last.nSum : null;
+  out.innerHTML =
+    '<div>Latest MFI(' + N + '): <span class="big">' + (last.mfi !== null ? fmt(last.mfi, 2) : 'n/a') + '</span> ' + (z ? '<span class="pill ' + z.cls + '">' + z.label + '</span>' : '') +
+    (last.sig !== null ? ' &nbsp;·&nbsp; Signal SMA(' + sigN + '): <b>' + fmt(last.sig, 2) + '</b>' : '') +
+    (prev ? ' &nbsp;·&nbsp; Previous: <b>' + fmt(prev.mfi, 2) + '</b>' : '') + '</div>' +
+    '<p class="d" style="margin:6px 0">Latest bar: Typical Price <b>' + fmtP(last.tp) + '</b>, Raw Money Flow <b>' + fmtBig(last.tp * last.v) + '</b>. Over the last ' + N + ' bars: Positive Money Flow <b>' + fmtBig(last.pSum) + '</b>, Negative Money Flow <b>' + fmtBig(last.nSum) + '</b>, Money Flow Ratio <b>' + (ratio !== null ? fmt(ratio, 3) : (last.pSum > 0 ? '∞ (no negative flow)' : 'n/a')) + '</b>.<br>Signal check: ' + cross + '<br>Divergence check: ' + div + (parsed.skipped ? '<br>' + parsed.skipped + ' line(s) skipped (fewer than 4 numbers).' : '') + '</p>' +
+    '<table><tr><th>Next-bar scenario (bar ' + drop.idx + ' leaves the window)</th><th>Resulting MFI(' + N + ')</th></tr>' +
+    '<tr><td>Next typical price is higher (positive flow)</td><td><b>' + fmt(scenUp, 2) + '</b></td></tr>' +
+    '<tr><td>Next typical price is lower (negative flow)</td><td><b>' + fmt(scenDn, 2) + '</b></td></tr>' +
+    '<tr><td>Next typical price is unchanged (no flow counted)</td><td><b>' + fmt(scenFlat, 2) + '</b></td></tr></table>' +
+    '<p class="d">Scenarios assume the next bar\'s raw money flow (typical price × volume) equals the latest bar\'s (' + fmtBig(assumedRmf) + '). A bigger next bar pushes MFI further in the same direction.</p>' +
+    '<table><tr><th>Bar</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th><th>Typical Price</th><th>Flow</th><th>MFI</th><th>Signal</th><th>Zone</th></tr>' + tableRows + '</table>';
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
