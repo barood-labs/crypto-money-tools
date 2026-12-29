@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stochastic RSI Calculator — Stoch RSI %K, %D, 80/20 Zones &amp; Crossovers</title><meta name="description" content="Free Stochastic RSI calculator: paste closing prices to compute Wilder RSI, raw Stochastic RSI, smoothed %K and %D (default 14, 14, 3, 3), overbought and oversold zones, %K/%D crossovers and next-bar scenarios."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/stochastic-rsi-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Stochastic RSI Calculator — Stoch RSI %K, %D, 80/20 Zones &amp; Crossovers"><meta property="og:description" content="Free Stochastic RSI calculator: paste closing prices to compute Wilder RSI, raw Stochastic RSI, smoothed %K and %D (default 14, 14, 3, 3), overbought and oversold zones, %K/%D crossovers and next-bar scenarios."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/stochastic-rsi-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Stochastic RSI Calculator — Stoch RSI %K, %D, 80/20 Zones and Crossovers", "description": "Free Stochastic RSI calculator: paste closing prices to compute Wilder RSI, raw Stochastic RSI, smoothed %K and %D (default 14, 14, 3, 3), overbought and oversold zones, %K/%D crossovers and next-bar scenarios.", "url": "https://barood-labs.github.io/crypto-money-tools/stochastic-rsi-calculator.html", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Crypto Money Tools"}, "publisher": {"@type": "Organization", "name": "Crypto Money Tools"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is Stochastic RSI calculated?", "acceptedAnswer": {"@type": "Answer", "text": "First calculate RSI with Wilder's smoothing. Then take the current RSI, subtract the lowest RSI over the stochastic lookback, and divide by the highest RSI minus the lowest RSI over that lookback. Multiply by 100 to get a 0 to 100 scale. %K is the simple moving average of that raw value, and %D is the simple moving average of %K."}}, {"@type": "Question", "name": "What are the default Stochastic RSI settings?", "acceptedAnswer": {"@type": "Answer", "text": "The common TradingView defaults are RSI length 14, stochastic length 14, %K smoothing 3 and %D smoothing 3, with overbought at 80 and oversold at 20. Shorter settings react faster but produce more signals; longer settings are smoother but lag more."}}, {"@type": "Question", "name": "What is the difference between RSI and Stochastic RSI?", "acceptedAnswer": {"@type": "Answer", "text": "RSI compares average gains with average losses in the price itself. Stochastic RSI shows where the current RSI sits within its own recent range, so it moves between the top and bottom of the scale more often and is more sensitive to short-term changes."}}, {"@type": "Question", "name": "Why is Stochastic RSI sometimes undefined?", "acceptedAnswer": {"@type": "Answer", "text": "If RSI stays exactly the same across the whole stochastic lookback, for example during a steady run of gains or a completely flat price series, the highest and lowest RSI are equal. The formula would divide by zero, so this calculator shows those values as undefined."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>Stochastic RSI Calculator</h1>
+<p>Paste <b>closing prices</b> (oldest first) to calculate <b>Stochastic RSI</b>: Wilder RSI, raw Stochastic RSI, smoothed %K and %D, overbought and oversold zones, the latest %K/%D crossover, and next-bar scenarios. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>RSI length<br><input id="rsiN" type="number" min="2" max="200" step="1" value="14"></label>
+  <label>Stochastic length<br><input id="stochN" type="number" min="2" max="200" step="1" value="14"></label>
+  <label>%K smoothing<br><input id="kN" type="number" min="1" max="100" step="1" value="3"></label>
+  <label>%D smoothing<br><input id="dN" type="number" min="1" max="100" step="1" value="3"></label>
+  <label>Overbought<br><input id="ob" type="number" min="0" max="100" step="1" value="80"></label>
+  <label>Oversold<br><input id="os" type="number" min="0" max="100" step="1" value="20"></label>
+</div>
+<div class="noprint" style="margin:6px 0 10px">
+  <span class="d">Presets:</span>
+  <button type="button" class="sec" onclick="preset(14,14,3,3,80,20)">Standard (14 / 14 / 3 / 3)</button>
+  <button type="button" class="sec" onclick="preset(7,7,3,3,80,20)">Fast Scalp (7 / 7 / 3 / 3)</button>
+  <button type="button" class="sec" onclick="preset(21,21,5,5,80,20)">Slow Swing (21 / 21 / 5 / 5)</button>
+  <button type="button" class="sec" onclick="preset(14,14,3,3,90,10)">Strict Extreme (90 / 10)</button>
+</div>
+<label style="display:block;margin:6px 0">Closing prices (oldest first; separate with new lines, commas or spaces)<br>
+<textarea id="data">90450
+91100
+91580
+91950
+92240
+92520
+92820
+93110
+93330
+93420
+93310
+92950
+92370
+91640
+90880
+90200
+89700
+89450
+89430
+89620
+89920
+90260
+90590
+90910
+91250
+91660
+92210
+92900
+93730
+94610
+95430
+96090
+96500
+96610
+96450
+96080
+95610
+95130
+94720
+94390
+94130
+93890
+93620
+93290
+92910
+92560
+92310
+92250
+92470
+92970
+93710
+94610</textarea></label>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate Stochastic RSI</button>
+  <button type="button" class="sec" onclick="loadSample()">Load sample data</button>
+  <button type="button" class="sec" onclick="document.getElementById('data').value='';calc()">Clear</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+
+<h2>How Stochastic RSI works</h2>
+<p>Developed by Tushar Chande and Stanley Kroll, <b>Stochastic RSI</b> applies the stochastic formula to RSI instead of to price:</p>
+<p><code>RSI = 100 − 100 / (1 + average gain / average loss)</code><br>
+<code>Raw Stochastic RSI = 100 × (RSI − lowest RSI) / (highest RSI − lowest RSI)</code><br>
+<code>%K = SMA of raw Stochastic RSI</code><br>
+<code>%D = SMA of %K</code></p>
+<p>The lowest and highest RSI are taken over the stochastic lookback, including the current bar. RSI uses Wilder's smoothing: the first averages are the simple averages of the first price changes, and each later average gives the new change a weight of 1 / RSI length. If there are gains and no losses, RSI is 100; if price has not changed at all, this calculator sets RSI to 50.</p>
+<ul>
+  <li><b>80 or above:</b> RSI is near the top of its recent range, often called overbought.</li>
+  <li><b>20 or below:</b> RSI is near the bottom of its recent range, often called oversold.</li>
+  <li><b>%K crosses %D:</b> %K moving above %D is read as a bullish momentum change; moving below is read as bearish. Some traders only consider crosses inside or leaving the extreme zones.</li>
+</ul>
+<p>With the standard 14 / 14 / 3 / 3 settings you need at least 32 closes to get a %D value. Stochastic RSI is very sensitive and can stay overbought or oversold during a strong trend, so many traders combine it with a broader trend filter.</p>
+<p class="d">Educational tool only, not financial advice. Stochastic RSI is built from past closes; an overbought or oversold reading or a %K/%D crossover does not predict where the price goes next. Trading crypto, stocks, futures and forex carries a high risk of loss.</p>
+
+<h2>Related tools</h2>
+<p>Compare with the plain <a href="rsi-calculator.html">RSI calculator</a> and the price-based <a href="stochastic-oscillator-calculator.html">Stochastic Oscillator calculator</a>, check trend momentum with the <a href="macd-calculator.html">MACD calculator</a> and <a href="williams-r-calculator.html">Williams %R calculator</a>, add volume with the <a href="money-flow-index-calculator.html">Money Flow Index (MFI) calculator</a>, see the bigger trend with the <a href="moving-average-calculator.html">moving average calculator</a>, and size your trade with the <a href="position-size-calculator.html">position size calculator</a>.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How is Stochastic RSI calculated?</h3>
+<p>First calculate RSI with Wilder's smoothing. Then take the current RSI, subtract the lowest RSI over the stochastic lookback, and divide by the highest RSI minus the lowest RSI over that lookback. Multiply by 100 to get a 0 to 100 scale. %K is the simple moving average of that raw value, and %D is the simple moving average of %K.</p>
+<h3>What are the default Stochastic RSI settings?</h3>
+<p>The common TradingView defaults are RSI length 14, stochastic length 14, %K smoothing 3 and %D smoothing 3, with overbought at 80 and oversold at 20. Shorter settings react faster but produce more signals; longer settings are smoother but lag more.</p>
+<h3>What is the difference between RSI and Stochastic RSI?</h3>
+<p>RSI compares average gains with average losses in the price itself. Stochastic RSI shows where the current RSI sits within its own recent range, so it moves between the top and bottom of the scale more often and is more sensitive to short-term changes.</p>
+<h3>Why is Stochastic RSI sometimes undefined?</h3>
+<p>If RSI stays exactly the same across the whole stochastic lookback, for example during a steady run of gains or a completely flat price series, the highest and lowest RSI are equal. The formula would divide by zero, so this calculator shows those values as undefined.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>
+const SAMPLE = `90450
+91100
+91580
+91950
+92240
+92520
+92820
+93110
+93330
+93420
+93310
+92950
+92370
+91640
+90880
+90200
+89700
+89450
+89430
+89620
+89920
+90260
+90590
+90910
+91250
+91660
+92210
+92900
+93730
+94610
+95430
+96090
+96500
+96610
+96450
+96080
+95610
+95130
+94720
+94390
+94130
+93890
+93620
+93290
+92910
+92560
+92310
+92250
+92470
+92970
+93710
+94610`;
+
+function fmt(x, d = 2) {
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  return x.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtP(x) {
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  const dec = Math.abs(x) >= 1000 ? 2 : Math.abs(x) >= 1 ? 4 : 8;
+  return x.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: dec });
+}
+
+function parseCloses(text) {
+  const closes = [];
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line || line.startsWith('#')) continue;
+    if (closes.length === 0 && /^(close|closes|closing price)$/i.test(line)) continue;
+    const tokens = line.split(/[,;\s]+/).filter(Boolean);
+    for (const t of tokens) {
+      if (!/^[+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t)) return { error: 'Invalid value on line ' + (i + 1) + '. Enter closing prices only, as positive numbers separated by new lines, commas or spaces.' };
+      const n = Number(t);
+      if (!isFinite(n) || n <= 0 || n > 1e12) return { error: 'Price on line ' + (i + 1) + ' must be greater than 0 and no more than 1,000,000,000,000.' };
+      closes.push(n);
+    }
+  }
+  return { closes };
+}
+
+function sma(arr, n) {
+  const out = new Array(arr.length).fill(null);
+  for (let i = n - 1; i < arr.length; i++) {
+    let s = 0, ok = true;
+    for (let j = i - n + 1; j <= i; j++) {
+      if (arr[j] === null) { ok = false; break; }
+      s += arr[j];
+    }
+    if (ok) out[i] = s / n;
+  }
+  return out;
+}
+
+function compute(c, R, S, K, D) {
+  const N = c.length;
+  const rsi = new Array(N).fill(null), raw = new Array(N).fill(null);
+  const lo = new Array(N).fill(null), hi = new Array(N).fill(null);
+  const value = (g, l) => l === 0 ? (g === 0 ? 50 : 100) : 100 - 100 / (1 + g / l);
+  let g = 0, l = 0;
+  for (let i = 1; i < N; i++) {
+    const d = c[i] - c[i - 1];
+    const up = Math.max(d, 0), dn = Math.max(-d, 0);
+    if (i <= R) {
+      g += up; l += dn;
+      if (i === R) { g /= R; l /= R; rsi[i] = value(g, l); }
+    } else {
+      g = (g * (R - 1) + up) / R;
+      l = (l * (R - 1) + dn) / R;
+      rsi[i] = value(g, l);
+    }
+  }
+  for (let i = R + S - 1; i < N; i++) {
+    let a = Infinity, b = -Infinity;
+    for (let j = i - S + 1; j <= i; j++) {
+      if (rsi[j] < a) a = rsi[j];
+      if (rsi[j] > b) b = rsi[j];
+    }
+    lo[i] = a; hi[i] = b;
+    if (b - a > 1e-10) raw[i] = 100 * (rsi[i] - a) / (b - a);
+  }
+  const k = sma(raw, K);
+  const d = sma(k, D);
+  return { rsi, raw, lo, hi, k, d };
+}
+
+function preset(R, S, K, D, ob, os) {
+  const v = { rsiN: R, stochN: S, kN: K, dN: D, ob: ob, os: os };
+  for (const id in v) document.getElementById(id).value = v[id];
+  calc();
+}
+function loadSample() {
+  document.getElementById('data').value = SAMPLE;
+  calc();
+}
+function getInt(id, min, max) {
+  const s = String(document.getElementById(id).value).trim();
+  if (!/^\d+$/.test(s)) return NaN;
+  const n = Number(s);
+  return n >= min && n <= max ? n : NaN;
+}
+function crossAt(res, i) {
+  if (i < 1) return null;
+  const k0 = res.k[i - 1], d0 = res.d[i - 1], k1 = res.k[i], d1 = res.d[i];
+  if (k0 === null || d0 === null || k1 === null || d1 === null) return null;
+  if (k0 <= d0 && k1 > d1) return 'bullish';
+  if (k0 >= d0 && k1 < d1) return 'bearish';
+  return null;
+}
+
+function calc() {
+  const out = document.getElementById('out');
+  const fail = m => { out.innerHTML = '<p class="d">' + m + '</p>'; };
+  const specs = [
+    ['rsiN', 'RSI length', 2, 200],
+    ['stochN', 'Stochastic length', 2, 200],
+    ['kN', '%K smoothing', 1, 100],
+    ['dN', '%D smoothing', 1, 100]
+  ];
+  const p = {};
+  for (const [id, name, min, max] of specs) {
+    p[id] = getInt(id, min, max);
+    if (!isFinite(p[id])) return fail(name + ' must be a whole number from ' + min + ' to ' + max + '.');
+  }
+  const { rsiN: R, stochN: S, kN: K, dN: D } = p;
+  const obS = String(document.getElementById('ob').value).trim();
+  const osS = String(document.getElementById('os').value).trim();
+  const OB = Number(obS), OS = Number(osS);
+  if (!obS || !osS || !isFinite(OB) || !isFinite(OS) || !(OS >= 0 && OB <= 100 && OS < OB))
+    return fail('Overbought and oversold levels must be from 0 to 100, with oversold below overbought (for example 80 and 20).');
+
+  const parsed = parseCloses(document.getElementById('data').value);
+  if (parsed.error) return fail(parsed.error);
+  const c = parsed.closes;
+  const need = R + S + K + D - 2;
+  if (c.length < need) return fail('Enter at least <b>' + need + '</b> closing prices for these settings (currently ' + c.length + '). More history makes the RSI closer to your chart.');
+
+  const res = compute(c, R, S, K, D);
+  const i = c.length - 1;
+  const zone = x => x === null ? '<span class="pill mid">n/a</span>' :
+    x >= OB ? '<span class="pill dn">Overbought</span>' :
+    x <= OS ? '<span class="pill up">Oversold</span>' : '<span class="pill mid">Neutral</span>';
+
+  let lastCross = -1, lastType = null;
+  for (let j = i; j >= 1; j--) {
+    const t = crossAt(res, j);
+    if (t) { lastCross = j; lastType = t; break; }
+  }
+  let crossText = 'No %K/%D crossover in the available data.';
+  if (lastCross >= 0) {
+    const ago = i - lastCross;
+    crossText = '<span class="pill ' + (lastType === 'bullish' ? 'up' : 'dn') + '">' +
+      (lastType === 'bullish' ? 'Bullish cross' : 'Bearish cross') + '</span> %K crossed ' +
+      (lastType === 'bullish' ? 'above' : 'below') + ' %D on bar ' + (lastCross + 1) +
+      (ago === 0 ? ' (the latest bar)' : ' (' + ago + ' bar' + (ago === 1 ? '' : 's') + ' ago)') +
+      ', with %K at ' + fmt(res.k[lastCross]) + '.';
+  }
+
+  let flatCount = 0;
+  for (let j = R + S - 1; j < c.length; j++) if (res.raw[j] === null) flatCount++;
+
+  let h = '<div>Stochastic RSI %K: <span class="big">' + fmt(res.k[i]) + '</span> ' + zone(res.k[i]) +
+    ' &nbsp;·&nbsp; %D: <b>' + fmt(res.d[i]) + '</b> &nbsp;·&nbsp; RSI(' + R + '): <b>' + fmt(res.rsi[i]) + '</b></div>';
+  h += '<p class="d" style="margin:6px 0">Previous bar: %K <b>' + fmt(res.k[i - 1]) + '</b>, %D <b>' + fmt(res.d[i - 1]) + '</b>.<br>' +
+    'Latest raw Stochastic RSI: <b>' + fmt(res.raw[i]) + '</b>. Over the last ' + S + ' bars, RSI ranged from <b>' + fmt(res.lo[i]) + '</b> to <b>' + fmt(res.hi[i]) + '</b>.<br>' +
+    'Crossover check: ' + crossText;
+  if (flatCount) h += '<br>RSI was constant across ' + flatCount + ' window(s). Raw Stochastic RSI divides by zero there, so those values and any averages that include them are shown as — (undefined).';
+  h += '</p>';
+
+  h += '<table><tr><th>Next-bar scenario</th><th>Close</th><th>RSI</th><th>%K</th><th>%D</th></tr>';
+  for (const [label, m] of [['Next close +1%', 1.01], ['Next close unchanged', 1], ['Next close −1%', 0.99]]) {
+    const nc = c[i] * m;
+    const n = compute(c.concat([nc]), R, S, K, D);
+    const j = c.length;
+    const t = crossAt(n, j);
+    h += '<tr><td>' + label + '</td><td>' + fmtP(nc) + '</td><td>' + fmt(n.rsi[j]) + '</td><td><b>' + fmt(n.k[j]) + '</b>' +
+      (t ? ' <span class="pill ' + (t === 'bullish' ? 'up' : 'dn') + '">' + t + ' cross</span>' : '') +
+      '</td><td>' + fmt(n.d[j]) + '</td></tr>';
+  }
+  h += '</table>';
+  h += '<div style="overflow-x:auto"><table><tr><th>Bar</th><th>Close</th><th>RSI(' + R + ')</th><th>Raw Stoch RSI</th><th>%K(' + K + ')</th><th>%D(' + D + ')</th></tr>';
+  for (let j = Math.max(0, c.length - 12); j < c.length; j++) {
+    h += '<tr><td>' + (j + 1) + '</td><td>' + fmtP(c[j]) + '</td><td>' + fmt(res.rsi[j]) + '</td><td>' + fmt(res.raw[j]) + '</td><td><b>' + fmt(res.k[j]) + '</b></td><td>' + fmt(res.d[j]) + '</td></tr>';
+  }
+  h += '</table></div><p class="d">Closes are read oldest first, newest last. RSI uses Wilder smoothing, seeded with the simple average of the first ' + R + ' changes. Hypothetical next-bar scenarios are not predictions.</p>';
+  out.innerHTML = h;
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
