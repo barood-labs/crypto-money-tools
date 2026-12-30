@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aroon Indicator Calculator — Aroon Up, Aroon Down &amp; Aroon Oscillator</title><meta name="description" content="Free Aroon Indicator calculator: paste high and low prices to compute Aroon Up, Aroon Down and the Aroon Oscillator, with trend and consolidation readings, crossovers and next-bar scenarios."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/aroon-indicator-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aroon Indicator Calculator — Aroon Up, Aroon Down &amp; Aroon Oscillator"><meta property="og:description" content="Free Aroon Indicator calculator: paste high and low prices to compute Aroon Up, Aroon Down and the Aroon Oscillator, with trend and consolidation readings, crossovers and next-bar scenarios."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/aroon-indicator-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Aroon Indicator Calculator — Aroon Up, Aroon Down and Aroon Oscillator", "description": "Free Aroon Indicator calculator: paste high and low prices to compute Aroon Up, Aroon Down and the Aroon Oscillator, with trend and consolidation readings, crossovers and next-bar scenarios.", "url": "https://barood-labs.github.io/crypto-money-tools/aroon-indicator-calculator.html", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Crypto Money Tools"}, "publisher": {"@type": "Organization", "name": "Crypto Money Tools"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the Aroon Indicator calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Find the number of bars since the highest high and the number of bars since the lowest low. Aroon Up = 100 × (length − bars since highest high) / length. Aroon Down = 100 × (length − bars since lowest low) / length. The Aroon Oscillator is Aroon Up minus Aroon Down and ranges from −100 to +100."}}, {"@type": "Question", "name": "What is the best Aroon length?", "acceptedAnswer": {"@type": "Answer", "text": "Common settings are 14 periods and 25 periods; 25 is the original setting associated with Tushar Chande. Shorter lengths react sooner but produce more false crossovers. Longer lengths give smoother readings but react later."}}, {"@type": "Question", "name": "Why does a 14-period Aroon need 15 bars?", "acceptedAnswer": {"@type": "Answer", "text": "Like TradingView, this calculator looks at the current bar and the previous 14 bars, for a total of 15. This allows a value of 100 when the extreme is on the current bar and 0 when it is exactly 14 bars old."}}, {"@type": "Question", "name": "What is the difference between Aroon and ADX?", "acceptedAnswer": {"@type": "Answer", "text": "Aroon measures how recently price made its highest high and lowest low, and its two lines give a direction. ADX measures trend strength from directional price movement but does not itself show whether the trend is up or down. Aroon does not measure how far price moved."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>Aroon Indicator Calculator</h1>
+<p>Paste candle <b>High, Low</b> rows (oldest first, one per line) to calculate the <b>Aroon Indicator</b>: Aroon Up, Aroon Down, the Aroon Oscillator, a trend or consolidation reading, the latest crossover, and next-bar scenarios. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>Aroon length<br><input id="len" type="number" min="2" max="200" step="1" value="14"></label>
+  <label>Strong level<br><input id="strong" type="number" min="1" max="100" step="1" value="70"></label>
+  <label>Weak level<br><input id="weak" type="number" min="0" max="99" step="1" value="30"></label>
+  <label>Equal highs or lows<br><select id="ties"><option value="recent">Use most recent bar</option><option value="oldest">Use oldest bar</option></select></label>
+</div>
+<div class="noprint" style="margin:6px 0 10px">
+  <span class="d">Presets:</span>
+  <button type="button" class="sec" onclick="preset(14,70,30)">Standard (14 / 70–30)</button>
+  <button type="button" class="sec" onclick="preset(7,70,30)">Fast Scalp (7 / 70–30)</button>
+  <button type="button" class="sec" onclick="preset(25,70,30)">Original Chande (25 / 70–30)</button>
+  <button type="button" class="sec" onclick="preset(14,80,20)">Strict (14 / 80–20)</button>
+</div>
+<label style="display:block;margin:6px 0">Candle data (one bar per line: <code>High, Low</code>, optional <code>High, Low, Close</code>, or a single closing price — oldest first)<br>
+<textarea id="data">104400, 103650
+104370, 103500
+104310, 103420
+103970, 103170
+103760, 102940
+103480, 102540
+102940, 102190
+102580, 101710
+102240, 101350
+101740, 100940
+101520, 100700
+101380, 100440
+101090, 100340
+101060, 100190
+101030, 100140
+100770, 99970
+100650, 99830
+100460, 99520
+99980, 99230
+99660, 98790
+99310, 98420
+98750, 97950
+99240, 98420
+99740, 98800
+100010, 99260
+100460, 99590
+100860, 99970
+101000, 100200
+101310, 100490
+101610, 100670
+101720, 100970
+102090, 101220
+102510, 101620
+102770, 101970
+103550, 102730
+103860, 102920
+103550, 102800
+103920, 103050
+103240, 102350
+103380, 102580</textarea></label>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate Aroon</button>
+  <button type="button" class="sec" onclick="loadSample()">Load sample data</button>
+  <button type="button" class="sec" onclick="document.getElementById('data').value='';calc()">Clear</button>
+</div>
+<div id="out" class="out"></div>
+</div>
+
+<h2>How the Aroon Indicator works</h2>
+<p>Developed by Tushar Chande in 1995, the <b>Aroon Indicator</b> tracks how many bars have passed since price set its highest high and lowest low:</p>
+<p><code>Aroon Up = 100 × (Length − bars since highest high) / Length</code><br>
+<code>Aroon Down = 100 × (Length − bars since lowest low) / Length</code><br>
+<code>Aroon Oscillator = Aroon Up − Aroon Down</code></p>
+<p>The window is the current bar plus the previous Length bars, as in TradingView's calculation. For example, with length 14, a highest high 2 bars ago and a lowest low 11 bars ago give Aroon Up 85.71, Aroon Down 21.43 and an oscillator of +64.29. If several bars share the same highest high or lowest low, this calculator uses the most recent one by default; switch to the oldest bar if your charting platform handles ties differently.</p>
+<ul>
+  <li><b>Aroon Up at or above 70 and Aroon Down at or below 30:</b> new highs are recent and the lowest low is older, often read as a strong uptrend.</li>
+  <li><b>Aroon Down at or above 70 and Aroon Up at or below 30:</b> new lows are recent, often read as a strong downtrend.</li>
+  <li><b>Both lines below 50:</b> neither extreme is recent, which often happens during consolidation.</li>
+  <li><b>Crossovers:</b> Aroon Up crossing above Aroon Down is read as a possible bullish change; Aroon Down crossing above Aroon Up is read as a possible bearish change. Range-bound markets can produce repeated false crossovers.</li>
+</ul>
+<p>Aroon measures time, not the size of a price move. Use closed candles, because the high and low of an unfinished candle can still change. If you paste only closing prices, the calculator treats each close as both the high and the low, so results can differ from a chart that uses candle highs and lows.</p>
+<p class="d">Educational tool only, not financial advice. Aroon is built from past prices; a trend reading or a crossover does not predict where the price goes next. Trading crypto, stocks, futures and forex carries a high risk of loss.</p>
+
+<h2>Related tools</h2>
+<p>Measure trend strength with the <a href="adx-calculator.html">ADX calculator</a>, follow trend direction with the <a href="supertrend-calculator.html">Supertrend calculator</a> and <a href="parabolic-sar-calculator.html">Parabolic SAR calculator</a>, see the bigger trend with the <a href="ichimoku-cloud-calculator.html">Ichimoku Cloud calculator</a> and <a href="moving-average-calculator.html">moving average calculator</a>, check momentum with the <a href="macd-calculator.html">MACD calculator</a>, and size your trade with the <a href="position-size-calculator.html">position size calculator</a>.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How is the Aroon Indicator calculated?</h3>
+<p>Find the number of bars since the highest high and the number of bars since the lowest low. Aroon Up = 100 × (length − bars since highest high) / length. Aroon Down = 100 × (length − bars since lowest low) / length. The Aroon Oscillator is Aroon Up minus Aroon Down and ranges from −100 to +100.</p>
+<h3>What is the best Aroon length?</h3>
+<p>Common settings are 14 periods and 25 periods; 25 is the original setting associated with Tushar Chande. Shorter lengths react sooner but produce more false crossovers. Longer lengths give smoother readings but react later.</p>
+<h3>Why does a 14-period Aroon need 15 bars?</h3>
+<p>Like TradingView, this calculator looks at the current bar and the previous 14 bars, for a total of 15. This allows a value of 100 when the extreme is on the current bar and 0 when it is exactly 14 bars old.</p>
+<h3>What is the difference between Aroon and ADX?</h3>
+<p>Aroon measures how recently price made its highest high and lowest low, and its two lines give a direction. ADX measures trend strength from directional price movement but does not itself show whether the trend is up or down. Aroon does not measure how far price moved.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>
+function fmt(x, d = 2) {
+  if (x === null || !isFinite(x)) return '—';
+  return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtP(x) {
+  if (x === null || !isFinite(x)) return '—';
+  const abs = Math.abs(x);
+  const dec = abs >= 1000 ? 2 : abs >= 1 ? 4 : 8;
+  return x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function signed(x) {
+  if (x === null || !isFinite(x)) return '—';
+  return (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x));
+}
+function parseBars(text) {
+  const bars = [];
+  const lines = text.split(/\r?\n/);
+  const re = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+  for (let j = 0; j < lines.length; j++) {
+    const line = lines[j].trim();
+    if (!line || line.startsWith('#')) continue;
+    if (bars.length === 0 && /^(high|close|h)(?:[,;\s]+(?:high|low|close|h|l|c)){0,2}$/i.test(line)) continue;
+    const parts = line.split(/[,;\t\s]+/);
+    if (parts.some(p => !re.test(p))) throw new Error('Line ' + (j + 1) + ': enter positive prices only, without thousands separators.');
+    const v = parts.map(Number);
+    if (v.some(p => !isFinite(p) || p <= 0)) throw new Error('Line ' + (j + 1) + ': prices must be greater than zero.');
+    let h, l;
+    if (v.length === 1) { h = v[0]; l = v[0]; }
+    else if (v.length === 2) { h = v[0]; l = v[1]; }
+    else if (v.length === 3) {
+      h = v[0]; l = v[1];
+      if (v[2] > h || v[2] < l) throw new Error('Line ' + (j + 1) + ': Close must be between Low and High.');
+    } else throw new Error('Line ' + (j + 1) + ': use High, Low (optional Close) or a single closing price per line.');
+    if (h < l) throw new Error('Line ' + (j + 1) + ': High cannot be lower than Low.');
+    bars.push({ h, l });
+  }
+  if (bars.length > 10000) throw new Error('Enter no more than 10,000 bars.');
+  return bars;
+}
+function aroonAt(bars, i, n, ties = 'recent') {
+  if (i < n) return null;
+  let hi = i - n, lo = i - n;
+  for (let k = i - n + 1; k <= i; k++) {
+    if (ties === 'oldest') {
+      if (bars[k].h > bars[hi].h) hi = k;
+      if (bars[k].l < bars[lo].l) lo = k;
+    } else {
+      if (bars[k].h >= bars[hi].h) hi = k;
+      if (bars[k].l <= bars[lo].l) lo = k;
+    }
+  }
+  const up = 100 * (n - (i - hi)) / n;
+  const down = 100 * (n - (i - lo)) / n;
+  return { up, down, osc: up - down, hi, lo };
+}
+function crossAt(rows, i) {
+  if (i < 1 || !rows[i] || !rows[i - 1]) return null;
+  for (let k = i - 1; k >= 0 && rows[k]; k--) {
+    if (rows[k].osc !== 0) {
+      if (rows[k].osc < 0 && rows[i].osc > 0) return 'bullish';
+      if (rows[k].osc > 0 && rows[i].osc < 0) return 'bearish';
+      return null;
+    }
+  }
+  return null;
+}
+function compute(bars, n, ties = 'recent') {
+  const rows = bars.map((_, i) => aroonAt(bars, i, n, ties));
+  return rows;
+}
+function stateOf(r, strong, weak) {
+  if (r.up >= strong && r.down <= weak) return ['Strong uptrend reading', 'up'];
+  if (r.down >= strong && r.up <= weak) return ['Strong downtrend reading', 'dn'];
+  if (r.up === 100 && r.down === 100) return ['High and low both recorded on this bar', 'sq'];
+  if (r.up < 50 && r.down < 50) return ['Possible consolidation: both lines below 50', 'sq'];
+  if (r.up > r.down) return ['Aroon Up above Aroon Down: bullish bias', 'up'];
+  if (r.down > r.up) return ['Aroon Down above Aroon Up: bearish bias', 'dn'];
+  return ['Equal: no directional bias', 'mid'];
+}
+function preset(n, strong, weak) {
+  document.getElementById('len').value = n;
+  document.getElementById('strong').value = strong;
+  document.getElementById('weak').value = weak;
+  calc();
+}
+function loadSample() {
+  document.getElementById('data').value = document.getElementById('data').defaultValue;
+  calc();
+}
+function calc() {
+  const out = document.getElementById('out');
+  try {
+    const rawN = String(document.getElementById('len').value).trim();
+    const n = Number(rawN);
+    if (!/^\d+$/.test(rawN) || n < 2 || n > 200) throw new Error('Aroon length must be a whole number from 2 to 200.');
+    const rawS = String(document.getElementById('strong').value).trim();
+    const rawW = String(document.getElementById('weak').value).trim();
+    const strong = Number(rawS), weak = Number(rawW);
+    if (rawS === '' || rawW === '' || !isFinite(strong) || !isFinite(weak) || weak < 0 || strong > 100 || weak >= strong) {
+      throw new Error('Thresholds must satisfy 0 ≤ weak level < strong level ≤ 100.');
+    }
+    const ties = document.getElementById('ties').value === 'oldest' ? 'oldest' : 'recent';
+    const bars = parseBars(document.getElementById('data').value);
+    if (bars.length < n + 1) throw new Error('Enter at least ' + (n + 1) + ' bars of High, Low data (currently ' + bars.length + ').');
+    const rows = compute(bars, n, ties);
+    const i = bars.length - 1;
+    const r = rows[i], prev = rows[i - 1];
+    const st = stateOf(r, strong, weak);
+    let crossText = 'No crossover in the calculated bars.';
+    for (let k = i; k > n; k--) {
+      const c = crossAt(rows, k);
+      if (c) {
+        const ago = i - k;
+        crossText = (c === 'bullish' ? 'Bullish: Aroon Up crossed above Aroon Down' : 'Bearish: Aroon Down crossed above Aroon Up') + ' on bar ' + (k + 1) + ' (' + (ago === 0 ? 'latest bar' : ago + ' bar' + (ago === 1 ? '' : 's') + ' ago') + ').';
+        break;
+      }
+    }
+    let winHi = -Infinity, winLo = Infinity;
+    for (let k = i - n + 1; k <= i; k++) {
+      winHi = Math.max(winHi, bars[k].h);
+      winLo = Math.min(winLo, bars[k].l);
+    }
+    const mid = (winHi + winLo) / 2;
+    const scenarios = [
+      ['New high above ' + fmtP(winHi), { h: winHi * 1.01, l: mid }],
+      ['Inside the retained range', { h: mid, l: mid }],
+      ['New low below ' + fmtP(winLo), { h: mid, l: winLo * 0.99 }],
+      ['Outside bar: new high and new low', { h: winHi * 1.01, l: winLo * 0.99 }]
+    ];
+    let scen = '';
+    for (const [name, b] of scenarios) {
+      const s = aroonAt(bars.concat([b]), i + 1, n, ties);
+      scen += '<tr><td>' + name + '</td><td>' + fmtP(b.h) + '</td><td>' + fmtP(b.l) + '</td><td>' + fmt(s.up) + '</td><td>' + fmt(s.down) + '</td><td><b>' + signed(s.osc) + '</b></td></tr>';
+    }
+    let table = '';
+    for (let k = Math.max(0, bars.length - 12); k < bars.length; k++) {
+      const x = rows[k], b = bars[k];
+      const c = crossAt(rows, k);
+      const sig = !x ? 'Warm-up' : c === 'bullish' ? '<span class="pill up">Bullish cross</span>' : c === 'bearish' ? '<span class="pill dn">Bearish cross</span>' : '—';
+      table += '<tr><td>' + (k + 1) + '</td><td>' + fmtP(b.h) + '</td><td>' + fmtP(b.l) + '</td><td>' + (x ? fmt(x.up) : '—') + '</td><td>' + (x ? fmt(x.down) : '—') + '</td><td><b>' + (x ? signed(x.osc) : '—') + '</b></td><td>' + sig + '</td></tr>';
+    }
+    out.innerHTML =
+      '<div>Aroon Up(' + n + '): <span class="big">' + fmt(r.up) + '</span> &nbsp;·&nbsp; Aroon Down(' + n + '): <span class="big">' + fmt(r.down) + '</span> &nbsp;·&nbsp; Oscillator: <b>' + signed(r.osc) + '</b></div>' +
+      '<p class="d" style="margin:6px 0">Highest high in the last ' + (n + 1) + ' bars: <b>' + fmtP(bars[r.hi].h) + '</b> on bar ' + (r.hi + 1) + ' (' + (i - r.hi) + ' bars ago). Lowest low: <b>' + fmtP(bars[r.lo].l) + '</b> on bar ' + (r.lo + 1) + ' (' + (i - r.lo) + ' bars ago).' +
+      (prev ? '<br>Previous bar: Up <b>' + fmt(prev.up) + '</b>, Down <b>' + fmt(prev.down) + '</b>, Oscillator <b>' + signed(prev.osc) + '</b>.' : '') +
+      '<br>Trend reading: <span class="pill ' + st[1] + '">' + st[0] + '</span><br>Latest crossover: ' + crossText + '</p>' +
+      '<div style="overflow-x:auto"><table><tr><th>Next-bar scenario</th><th>High</th><th>Low</th><th>Aroon Up</th><th>Aroon Down</th><th>Oscillator</th></tr>' + scen + '</table></div>' +
+      '<p class="d">Illustrative next bars based on the newest ' + n + ' bars, which remain in the next window.</p>' +
+      '<div style="overflow-x:auto"><table><tr><th>Bar</th><th>High</th><th>Low</th><th>Aroon Up</th><th>Aroon Down</th><th>Oscillator</th><th>Crossover</th></tr>' + table + '</table></div>';
+  } catch (e) {
+    out.innerHTML = '<p class="d">' + e.message + '</p>';
+  }
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
