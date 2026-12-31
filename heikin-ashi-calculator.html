@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heikin Ashi Calculator — Convert OHLC Candles, Colors &amp; Streaks</title><meta name="description" content="Free Heikin Ashi calculator: convert pasted open, high, low and close candles into Heikin Ashi values, with a candlestick chart, trend color for each candle, green and red streaks, and CSV download."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/heikin-ashi-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Heikin Ashi Calculator — Convert OHLC Candles, Colors &amp; Streaks"><meta property="og:description" content="Free Heikin Ashi calculator: convert pasted open, high, low and close candles into Heikin Ashi values, with a candlestick chart, trend color for each candle, green and red streaks, and CSV download."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/heikin-ashi-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}.tool select{width:auto;max-width:100%}</style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Heikin Ashi Calculator — Convert OHLC Candles, Colors and Streaks", "description": "Free Heikin Ashi calculator: convert pasted open, high, low and close candles into Heikin Ashi values, with a candlestick chart, trend color for each candle, green and red streaks, and CSV download.", "url": "https://barood-labs.github.io/crypto-money-tools/heikin-ashi-calculator.html", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Crypto Money Tools"}, "publisher": {"@type": "Organization", "name": "Crypto Money Tools"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How are Heikin Ashi candles calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Heikin Ashi close = (open + high + low + close) / 4. Heikin Ashi open = (previous Heikin Ashi open + previous Heikin Ashi close) / 2. Heikin Ashi high is the highest of the current high, Heikin Ashi open and Heikin Ashi close. Heikin Ashi low is the lowest of the current low, Heikin Ashi open and Heikin Ashi close."}}, {"@type": "Question", "name": "What do green and red Heikin Ashi candles mean?", "acceptedAnswer": {"@type": "Answer", "text": "By default, a candle is green when its Heikin Ashi close is above its Heikin Ashi open and red when its close is below its open. If they are exactly equal, this calculator marks it neutral. A series of green candles indicates a bullish trend, and a series of red candles indicates a bearish one."}}, {"@type": "Question", "name": "Why don't my results exactly match TradingView or Binance?", "acceptedAnswer": {"@type": "Answer", "text": "Each Heikin Ashi open depends on the candle before it, so the starting candle matters. Platforms usually have much more historical data, and they may initialize the first candle differently. Paste a longer series and discard the earliest results; the effect of the initial value fades as more candles are added."}}, {"@type": "Question", "name": "Can I use Heikin Ashi prices for entry, exit or stop-loss orders?", "acceptedAnswer": {"@type": "Answer", "text": "Use actual market prices for orders and profit calculations. Heikin Ashi values are averages and are not necessarily prices at which the asset traded. Smoothing also makes Heikin Ashi lag behind price, and sideways markets can produce frequent color changes."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>Heikin Ashi Calculator</h1>
+<p>Paste candle <b>Open, High, Low, Close</b> rows (oldest first, one per line) to convert them into <b>Heikin Ashi candles</b> and see the trend color of each candle, the current streak and a history of color changes. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>First Heikin Ashi open<br><select id="initial"><option value="midpoint">Average of first open and close</option><option value="actual">Actual first open</option></select></label>
+  <label>Candle colors<br><select id="coloring"><option value="body">Heikin Ashi close vs. open</option><option value="previous">Close vs. previous Heikin Ashi close</option></select></label>
+  <label>Input order<br><select id="order"><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label>
+  <label>Table rows<br><select id="display"><option value="12">Latest 12</option><option value="30">Latest 30</option><option value="100">Latest 100</option><option value="0">All candles</option></select></label>
+</div>
+<label style="display:block;margin:6px 0">Candle data (one bar per line: <code>Open, High, Low, Close</code>)<br>
+<textarea id="data">102100, 102220, 101620, 101720
+101720, 101860, 101380, 101500
+101500, 101660, 101210, 101310
+101310, 101430, 101010, 101130
+101130, 101270, 100820, 100920
+100920, 101080, 100540, 100660
+100660, 100780, 100240, 100340
+100340, 100480, 99860, 99980
+99980, 100140, 99500, 99600
+99600, 99940, 99480, 99820
+99820, 100220, 99720, 100080
+100080, 100560, 99960, 100400
+100400, 100890, 100300, 100770
+100770, 101310, 100650, 101170
+101170, 101720, 101070, 101560
+101560, 102040, 101440, 101920
+101920, 102360, 101820, 102220
+102220, 102630, 102100, 102470
+102470, 102800, 102370, 102680
+102680, 103020, 102560, 102880
+102880, 103270, 102780, 103110
+103110, 103510, 102990, 103390
+103390, 103870, 103290, 103730
+103730, 104270, 103610, 104110
+104110, 104630, 104010, 104510
+104510, 105110, 104390, 104970
+104970, 105130, 104830, 104930
+104930, 105290, 104810, 105170
+105170, 105540, 105070, 105400
+105400, 105880, 105280, 105720</textarea></label>
+<p class="d">Separate values with commas, semicolons, tabs or spaces. For spreadsheet or exchange data with extra columns, include a header such as <code>Date, Open, High, Low, Close, Volume</code>, using a single timestamp or date without spaces.</p>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate Heikin Ashi</button>
+  <button type="button" class="sec" onclick="loadSample()">Load sample data</button>
+  <button type="button" class="sec" onclick="document.getElementById('data').value='';calc()">Clear</button>
+  <button type="button" class="sec" onclick="downloadCSV()">Download CSV</button>
+  <button type="button" class="sec" onclick="resetSettings()">Reset settings</button>
+</div>
+<div id="out" class="out" aria-live="polite"></div>
+</div>
+
+<h2>How Heikin Ashi candles work</h2>
+<p><b>Heikin Ashi</b> means "average bar" in Japanese. These charts smooth price movements to make trends easier to see:</p>
+<p><code>HA Close = (Open + High + Low + Close) / 4</code><br>
+<code>HA Open = (Previous HA Open + Previous HA Close) / 2</code><br>
+<code>HA High = Maximum of (High, HA Open, HA Close)</code><br>
+<code>HA Low = Minimum of (Low, HA Open, HA Close)</code></p>
+<p>The first candle has no previous Heikin Ashi candle. By default, this calculator sets its open to the average of the first actual open and close; you can use the actual first open instead. For example, a first candle with open 100, high 110, low 90 and close 108 gives a Heikin Ashi open of 104, high of 110, low of 90 and close of 102, which is red because 102 is below 104.</p>
+<ul>
+  <li><b>Green candles:</b> the Heikin Ashi close is above the Heikin Ashi open. Consecutive green candles suggest an uptrend.</li>
+  <li><b>Red candles:</b> the Heikin Ashi close is below the Heikin Ashi open. Consecutive red candles suggest a downtrend.</li>
+  <li><b>Wicks:</b> green candles with little or no lower wick, and red candles with little or no upper wick, are often read as signs of a strong trend.</li>
+  <li><b>Small bodies with wicks on both sides:</b> can indicate indecision or a possible reversal.</li>
+</ul>
+<p>A streak is a run of consecutive candles of the same color. A neutral candle, where the two values used to determine the color are exactly equal, ends the current streak. If you color candles by the previous Heikin Ashi close, the first candle is still colored by its own open and close. The current unfinished candle can change color before it closes.</p>
+<p class="d">Educational tool only, not financial advice. Heikin Ashi candles are built from past prices; a color change or a streak does not predict where the price goes next. Trading crypto, stocks, futures and forex carries a high risk of loss.</p>
+
+<h2>Related tools</h2>
+<p>Follow trend direction with the <a href="supertrend-calculator.html">Supertrend calculator</a> and <a href="parabolic-sar-calculator.html">Parabolic SAR calculator</a>, check how recently price made new highs and lows with the <a href="aroon-indicator-calculator.html">Aroon Indicator calculator</a>, measure trend strength with the <a href="adx-calculator.html">ADX calculator</a>, smooth price another way with the <a href="moving-average-calculator.html">moving average calculator</a>, check momentum with the <a href="macd-calculator.html">MACD calculator</a>, and set stops based on actual prices with the <a href="atr-stop-loss-calculator.html">ATR stop-loss calculator</a>.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How are Heikin Ashi candles calculated?</h3>
+<p>Heikin Ashi close = (open + high + low + close) / 4. Heikin Ashi open = (previous Heikin Ashi open + previous Heikin Ashi close) / 2. Heikin Ashi high is the highest of the current high, Heikin Ashi open and Heikin Ashi close. Heikin Ashi low is the lowest of the current low, Heikin Ashi open and Heikin Ashi close.</p>
+<h3>What do green and red Heikin Ashi candles mean?</h3>
+<p>By default, a candle is green when its Heikin Ashi close is above its Heikin Ashi open and red when its close is below its open. If they are exactly equal, this calculator marks it neutral. A series of green candles indicates a bullish trend, and a series of red candles indicates a bearish one.</p>
+<h3>Why don't my results exactly match TradingView or Binance?</h3>
+<p>Each Heikin Ashi open depends on the candle before it, so the starting candle matters. Platforms usually have much more historical data, and they may initialize the first candle differently. Paste a longer series and discard the earliest results; the effect of the initial value fades as more candles are added.</p>
+<h3>Can I use Heikin Ashi prices for entry, exit or stop-loss orders?</h3>
+<p>Use actual market prices for orders and profit calculations. Heikin Ashi values are averages and are not necessarily prices at which the asset traded. Smoothing also makes Heikin Ashi lag behind price, and sideways markets can produce frequent color changes.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>
+function fmt(x, d = 2) {
+  if (x === null || !isFinite(x)) return '—';
+  return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtP(x) {
+  if (x === null || !isFinite(x)) return '—';
+  const abs = Math.abs(x);
+  const dec = abs >= 1000 ? 2 : abs >= 1 ? 4 : abs >= 0.00000001 ? 8 : 16;
+  return x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function parseBars(text, order = 'oldest') {
+  const bars = [];
+  const lines = text.split(/\r?\n/);
+  const re = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+  const aliases = {date:'date',time:'date',timestamp:'date',datetime:'date',open:'o',o:'o',high:'h',h:'h',low:'l',l:'l',close:'c',c:'c',volume:'v',vol:'v',v:'v'};
+  let cols = ['o','h','l','c'];
+  let first = true;
+  for (let j = 0; j < lines.length; j++) {
+    const line = lines[j].trim();
+    if (!line || line.startsWith('#')) continue;
+    const parts = line.split(/[,;\t\s]+/);
+    if (first) {
+      first = false;
+      if (/^[a-z]/i.test(line) && !re.test(parts[0])) {
+        const h = parts.map(p => Object.prototype.hasOwnProperty.call(aliases, p.toLowerCase()) ? aliases[p.toLowerCase()] : null);
+        const valid = ['o','h','l','c'].every(c => h.filter(x => x === c).length === 1) &&
+          h.every(c => c !== null) && new Set(h).size === h.length &&
+          (!h.includes('date') || h[0] === 'date') &&
+          (!h.includes('v') || h[h.length - 1] === 'v');
+        const core = h.filter(c => c !== 'date' && c !== 'v').join('');
+        if (!valid || core !== 'ohlc') throw new Error('Line ' + (j + 1) + ': use the header Open, High, Low, Close, with an optional leading Date and trailing Volume.');
+        cols = h;
+        continue;
+      }
+    }
+    if (parts.length !== cols.length) throw new Error('Line ' + (j + 1) + ': expected ' + cols.length + ' values (' + cols.map(c => ({date:'Date',o:'Open',h:'High',l:'Low',c:'Close',v:'Volume'})[c]).join(', ') + '). Add a header row if your data includes Date or Volume.');
+    const b = {};
+    for (let k = 0; k < cols.length; k++) {
+      const c = cols[k];
+      if (c === 'date') continue;
+      if (c === 'v') {
+        if (!re.test(parts[k]) || !isFinite(Number(parts[k]))) throw new Error('Line ' + (j + 1) + ': Volume must be zero or a positive number.');
+        continue;
+      }
+      const v = Number(parts[k]);
+      if (!re.test(parts[k]) || !isFinite(v) || v <= 0) throw new Error('Line ' + (j + 1) + ': enter positive prices only, without thousands separators.');
+      b[c] = v;
+    }
+    if (b.h < b.l) throw new Error('Line ' + (j + 1) + ': High cannot be lower than Low.');
+    if (b.o > b.h || b.o < b.l || b.c > b.h || b.c < b.l) throw new Error('Line ' + (j + 1) + ': Open and Close must be between Low and High.');
+    b.date = cols[0] === 'date' ? parts[0] : '';
+    bars.push(b);
+  }
+  if (bars.length > 10000) throw new Error('Enter no more than 10,000 bars.');
+  if (order === 'newest') bars.reverse();
+  return bars;
+}
+function compute(bars, initial = 'midpoint', coloring = 'body') {
+  const rows = [];
+  for (let i = 0; i < bars.length; i++) {
+    const b = bars[i];
+    const prev = rows[i - 1];
+    const close = b.o / 4 + b.h / 4 + b.l / 4 + b.c / 4;
+    const open = prev ? prev.open / 2 + prev.close / 2 : initial === 'actual' ? b.o : b.o / 2 + b.c / 2;
+    const high = Math.max(b.h, open, close);
+    const low = Math.min(b.l, open, close);
+    const ref = coloring === 'previous' && prev ? prev.close : open;
+    const color = close > ref ? 'green' : close < ref ? 'red' : 'neutral';
+    const streak = prev && prev.color === color ? prev.streak + 1 : 1;
+    rows.push({open, high, low, close, color, streak, actualClose:b.c, date:b.date || ''});
+  }
+  return rows;
+}
+function getStreaks(rows) {
+  const streaks = [];
+  rows.forEach((r, i) => {
+    const last = streaks[streaks.length - 1];
+    if (last && last.color === r.color) { last.end = i; last.length++; }
+    else streaks.push({color:r.color, start:i, end:i, length:1});
+  });
+  return streaks;
+}
+function colorPill(c) {
+  if (c === 'green') return '<span class="pill up">Green · bullish</span>';
+  if (c === 'red') return '<span class="pill dn">Red · bearish</span>';
+  return '<span class="pill mid">Neutral</span>';
+}
+function candles(n) { return n + ' candle' + (n === 1 ? '' : 's'); }
+let currentRows = null;
+function makeCSV(rows) {
+  const head = 'bar,date,ha_open,ha_high,ha_low,ha_close,color,streak,actual_close';
+  const q = s => '"' + String(s).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"';
+  return head + '\n' + rows.map((r,i) => [i+1,q(r.date),r.open,r.high,r.low,r.close,r.color,r.streak,r.actualClose].join(',')).join('\n') + '\n';
+}
+function downloadCSV() {
+  calc();
+  if (!currentRows) return;
+  const blob = new Blob([makeCSV(currentRows)], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'heikin-ashi.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function loadSample() {
+  document.getElementById('data').value = document.getElementById('data').defaultValue;
+  document.getElementById('order').value = 'oldest';
+  calc();
+}
+function resetSettings() {
+  document.getElementById('initial').value = 'midpoint';
+  document.getElementById('coloring').value = 'body';
+  document.getElementById('display').value = '12';
+  document.getElementById('order').value = 'oldest';
+  calc();
+}
+function chartSVG(rows) {
+  const start = Math.max(0, rows.length - 60);
+  const data = rows.slice(start);
+  let lo = Infinity, hi = -Infinity;
+  for (const r of data) { lo = Math.min(lo,r.low); hi = Math.max(hi,r.high); }
+  const W = 740, H = 260, left = 8, right = 8, top = 12, bottom = 30;
+  const scale = hi;
+  const span = hi / scale - lo / scale;
+  const y = v => span === 0 ? (top + H - bottom) / 2 : top + (hi / scale - v / scale) / span * (H - top - bottom);
+  const step = (W - left - right) / data.length;
+  const width = Math.max(2, Math.min(16, step * 0.62));
+  let marks = '';
+  data.forEach((r,i) => {
+    const x = left + step * (i + 0.5);
+    const fill = r.color === 'green' ? '#0b8a60' : r.color === 'red' ? '#d14343' : '#7a8699';
+    const y1 = y(r.open), y2 = y(r.close);
+    marks += '<line x1="' + x.toFixed(2) + '" x2="' + x.toFixed(2) + '" y1="' + y(r.high).toFixed(2) + '" y2="' + y(r.low).toFixed(2) + '" stroke="' + fill + '" stroke-width="1.5"/>' +
+      '<rect x="' + (x-width/2).toFixed(2) + '" y="' + (Math.min(y1,y2) - (Math.abs(y1-y2)<1 ? 0.5 : 0)).toFixed(2) + '" width="' + width.toFixed(2) + '" height="' + Math.max(1,Math.abs(y1-y2)).toFixed(2) + '" fill="' + fill + '"><title>Bar ' + (start+i+1) + ': ' + r.color + ', HA close ' + fmtP(r.close) + '</title></rect>';
+  });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Heikin Ashi candlestick chart, bars ' + (start+1) + ' to ' + rows.length + '" style="display:block;width:100%;height:auto;background:#fff;border:1px solid #dde3ea;border-radius:5px;margin-top:12px">' + marks +
+    '<text x="8" y="250" font-size="13" fill="#667">Bar ' + (start+1) + '</text><text x="' + (W-8) + '" y="250" text-anchor="end" font-size="13" fill="#667">Bar ' + rows.length + '</text></svg>' +
+    '<p class="d">Chart of the latest ' + candles(data.length) + '. Lowest Heikin Ashi low: ' + fmtP(lo) + '; highest Heikin Ashi high: ' + fmtP(hi) + '.</p>';
+}
+function calc() {
+  const out = document.getElementById('out');
+  currentRows = null;
+  try {
+    const order = document.getElementById('order').value;
+    const initial = document.getElementById('initial').value;
+    const coloring = document.getElementById('coloring').value;
+    const display = Number(document.getElementById('display').value);
+    const bars = parseBars(document.getElementById('data').value, order);
+    if (!bars.length) throw new Error('Enter at least one candle: Open, High, Low, Close.');
+    const rows = compute(bars, initial, coloring);
+    const streaks = getStreaks(rows);
+    const i = rows.length - 1, r = rows[i];
+    const count = c => rows.filter(x => x.color === c).length;
+    const longest = c => streaks.filter(s => s.color === c).reduce((m,s) => Math.max(m,s.length),0);
+    let wicks = [];
+    if (r.low === Math.min(r.open,r.close) && r.high !== r.low) wicks.push('no lower wick');
+    if (r.high === Math.max(r.open,r.close) && r.high !== r.low) wicks.push('no upper wick');
+    let wickText = '';
+    if (r.color === 'green' && wicks.includes('no lower wick')) wickText = 'Latest candle has no lower wick, often read as a strong bullish candle.';
+    else if (r.color === 'red' && wicks.includes('no upper wick')) wickText = 'Latest candle has no upper wick, often read as a strong bearish candle.';
+    else if (r.color === 'green' && wicks.includes('no upper wick')) wickText = 'Latest candle has no upper wick.';
+    else if (r.color === 'red' && wicks.includes('no lower wick')) wickText = 'Latest candle has no lower wick.';
+    const limit = display || rows.length;
+    let table = '';
+    for (let k = Math.max(0,rows.length-limit); k < rows.length; k++) {
+      const x=rows[k];
+      table += '<tr><td>' + (k+1) + '</td><td>' + fmtP(x.open) + '</td><td>' + fmtP(x.high) + '</td><td>' + fmtP(x.low) + '</td><td><b>' + fmtP(x.close) + '</b></td><td>' + colorPill(x.color) + '</td><td>' + x.streak + '</td></tr>';
+    }
+    let st = '';
+    for (let k = streaks.length-1; k >= Math.max(0,streaks.length-8); k--) {
+      const s=streaks[k];
+      st += '<tr><td>' + colorPill(s.color) + '</td><td>' + (s.start+1) + (s.end!==s.start ? '–'+(s.end+1) : '') + '</td><td>' + s.length + '</td><td>' + (k===streaks.length-1?'Current':'Ended') + '</td></tr>';
+    }
+    const diff = (r.close / r.actualClose - 1) * 100;
+    out.innerHTML =
+      '<div>Latest candle: ' + colorPill(r.color) + ' &nbsp;·&nbsp; Current streak: <span class="big">' + candles(r.streak) + '</span></div>' +
+      '<p class="d" style="margin:6px 0">' + candles(rows.length) + ' converted: <b>' + count('green') + ' green</b>, <b>' + count('red') + ' red</b>, <b>' + count('neutral') + ' neutral</b>. Color changes: <b>' + (streaks.length-1) + '</b>. Longest green streak: <b>' + candles(longest('green')) + '</b>. Longest red streak: <b>' + candles(longest('red')) + '</b>.' +
+      '<br>Latest HA close: <b>' + fmtP(r.close) + '</b>. Actual close: <b>' + fmtP(r.actualClose) + '</b> (Heikin Ashi difference: ' + (diff>0?'+':diff<0?'−':'') + fmt(Math.abs(diff)) + '%).' +
+      (wickText ? '<br>' + wickText : '') + '</p>' +
+      chartSVG(rows) +
+      '<div style="overflow-x:auto"><table><tr><th>Bar</th><th>HA Open</th><th>HA High</th><th>HA Low</th><th>HA Close</th><th>Color</th><th>Streak</th></tr>' + table + '</table></div>' +
+      '<p class="d">Showing bars ' + (Math.max(0,rows.length-limit)+1) + '–' + rows.length + ', oldest first. Use Download CSV to save every converted candle.</p>' +
+      '<h3>Recent streaks</h3><div style="overflow-x:auto"><table><tr><th>Color</th><th>Bars</th><th>Length</th><th>Status</th></tr>' + st + '</table></div>';
+    currentRows = rows;
+  } catch (e) {
+    out.innerHTML = '<p class="d">' + e.message + '</p>';
+  }
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
