@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaikin Money Flow Calculator — CMF &amp; Zero-Line Crosses</title><meta name="description" content="Free Chaikin Money Flow calculator: paste high, low, close and volume data to compute CMF, buying and selling pressure and zero-line crosses, with a chart and next-bar scenarios."><link rel="canonical" href="https://barood-labs.github.io/crypto-money-tools/chaikin-money-flow-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Chaikin Money Flow Calculator — CMF &amp; Zero-Line Crosses"><meta property="og:description" content="Free Chaikin Money Flow calculator: paste high, low, close and volume data to compute CMF, buying and selling pressure and zero-line crosses, with a chart and next-bar scenarios."><meta property="og:url" content="https://barood-labs.github.io/crypto-money-tools/chaikin-money-flow-calculator.html"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:800px;margin:auto;padding:18px;line-height:1.65;color:#1b2a41;background:#fff}
+header{border-bottom:1px solid #e3e8ef;margin-bottom:14px;padding-bottom:8px}header a.brand{font-weight:700;color:#1b2a41;text-decoration:none;margin-right:16px}nav a{margin-right:12px;font-size:.95em}
+a{color:#0b6e4f}h1{line-height:1.25;font-size:1.9em}h2{margin-top:1.6em}
+.cta{background:#eef7f2;border-left:4px solid #0b6e4f;padding:14px 16px;margin:26px 0;border-radius:4px}
+.tool{background:#f6f8fb;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:20px 0}
+.tool label{display:inline-block;margin:6px 12px 6px 0}.tool input,.tool select{padding:7px;width:96px;border:1px solid #bbc;border-radius:5px;font-size:1em}
+.tool textarea{width:100%;height:115px;padding:8px;border:1px solid #bbc;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+button{padding:9px 16px;background:#0b6e4f;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:1em;margin:6px 6px 6px 0}button.sec{background:#5a6b80}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92em}td,th{border:1px solid #cfd6de;padding:6px 8px;text-align:left}th{background:#eef2f6}
+.out{font-size:1.05em;margin-top:10px}.big{font-size:1.3em;font-weight:700;color:#0b6e4f}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.85em;font-weight:600}
+.up{background:#e3f5ec;color:#0b6e4f}.dn{background:#fdeaea;color:#b42318}.mid{background:#eef2f6;color:#344054}.sq{background:#fff4d6;color:#945800}
+.d{font-size:.85em;color:#667}
+footer{margin-top:40px;border-top:1px solid #e3e8ef;padding-top:10px}
+@media print{header,nav,.cta,footer,.noprint,button{display:none!important}body{max-width:none}}.tool select{width:auto;max-width:100%}</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Chaikin Money Flow Calculator — CMF and Zero-Line Crosses","description":"Free Chaikin Money Flow calculator: paste high, low, close and volume data to compute CMF, buying and selling pressure and zero-line crosses, with a chart and next-bar scenarios.","url":"https://barood-labs.github.io/crypto-money-tools/chaikin-money-flow-calculator.html","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Crypto Money Tools"},"publisher":{"@type":"Organization","name":"Crypto Money Tools"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Chaikin Money Flow calculated?","acceptedAnswer":{"@type":"Answer","text":"For each bar, the money flow multiplier is ((Close − Low) − (High − Close)) / (High − Low). Multiply that by the bar's volume to get money flow volume. CMF is the sum of money flow volume divided by the sum of volume over the chosen length. CMF ranges from −1 to +1."}},{"@type":"Question","name":"What is the best Chaikin Money Flow length?","acceptedAnswer":{"@type":"Answer","text":"TradingView says any look-back period can be used, but the most popular settings are 20 or 21 bars. A shorter length reacts faster and gives more false signals, while a longer length is smoother."}},{"@type":"Question","name":"What does a Chaikin Money Flow zero-line cross mean?","acceptedAnswer":{"@type":"Answer","text":"A move from below zero to above zero is commonly read as a possible bullish reversal, and a move from above zero to below zero as a possible bearish reversal. Brief crosses can be false signals. Some traders use two thresholds instead, such as +0.05 and −0.05."}},{"@type":"Question","name":"How is Chaikin Money Flow different from the Money Flow Index?","acceptedAnswer":{"@type":"Answer","text":"Chaikin Money Flow uses where each bar closes within its high-low range, weighted by volume, and ranges from −1 to +1. The Money Flow Index uses changes in typical price between bars and ranges from 0 to 100."}}]}]</script></head><body>
+<header><a class="brand" href="index.html">Crypto Money Tools</a><nav><a href="index.html">Home</a><a href="how-to-make-a-monthly-budget.html">Budget</a><a href="debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="52-week-savings-challenge.html">Savings Challenges</a><a href="weekly-meal-plan-on-a-budget.html">Meal Planning</a><a href="wedding-budget-breakdown.html">Wedding Budget</a><a href="job-application-tracker-template.html">Job Search</a><a href="shop.html">All Templates</a><a href="free-budget-widgets.html">Free Widgets</a><a href="holiday-budget-starter.html"><b>Free Holiday Printable</b></a></nav></header>
+<main><h1>Chaikin Money Flow Calculator</h1>
+<p>Paste candle <b>High, Low, Close, Volume</b> rows (oldest first, one per line) to calculate <b>Chaikin Money Flow (CMF)</b>: each bar's money flow multiplier and money flow volume, a buying or selling pressure reading, the latest zero-line cross, and next-bar scenarios. Runs 100% in your browser.</p>
+
+<div class="tool">
+<div>
+  <label>CMF length<br><input id="len" type="number" min="2" max="200" step="1" value="21"></label>
+  <label>Signal threshold<br><input id="threshold" type="number" min="0" max="1" step="0.01" value="0.05"></label>
+  <label>Input order<br><select id="order"><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label>
+</div>
+<div class="noprint" style="margin:6px 0 10px">
+  <span class="d">Presets:</span>
+  <button type="button" class="sec" onclick="preset(21,0.05)">Standard (21 / 0.05)</button>
+  <button type="button" class="sec" onclick="preset(20,0)">Zero line (20 / 0)</button>
+  <button type="button" class="sec" onclick="preset(10,0.05)">Fast Scalp (10 / 0.05)</button>
+  <button type="button" class="sec" onclick="preset(30,0.10)">Strict Swing (30 / 0.10)</button>
+</div>
+<label style="display:block;margin:6px 0">Candle data (one bar per line: <code>High, Low, Close, Volume</code> or <code>Open, High, Low, Close, Volume</code>)<br>
+<textarea id="data">103900, 103300, 103380, 1500
+103790, 103190, 103270, 1571
+103680, 103080, 103160, 1642
+103570, 102970, 103050, 1713
+103460, 102860, 102940, 1784
+103350, 102750, 102830, 1555
+103240, 102640, 102720, 1626
+103130, 102530, 102610, 1697
+103020, 102420, 102500, 1768
+102910, 102310, 102390, 1539
+102800, 102200, 102280, 1610
+102690, 102090, 102170, 1681
+102220, 101620, 101720, 800
+101860, 101380, 101500, 937
+101660, 101210, 101310, 1074
+101430, 101010, 101130, 1211
+101270, 100820, 100920, 1348
+101080, 100540, 100660, 885
+100780, 100240, 100340, 1022
+100480, 99860, 99980, 1159
+100140, 99500, 99600, 1296
+99940, 99480, 99820, 833
+100220, 99720, 100080, 1270
+100560, 99960, 100400, 1407
+100890, 100300, 100770, 1544
+101310, 100650, 101170, 1681
+101720, 101070, 101560, 1218
+102040, 101440, 101920, 1355
+102360, 101820, 102220, 1492
+102630, 102100, 102470, 1629
+102800, 102370, 102680, 1166
+103020, 102560, 102880, 1303
+103270, 102780, 103110, 1440
+103510, 102990, 103390, 1577
+103870, 103290, 103730, 1114
+104270, 103610, 104110, 1251
+104630, 104010, 104510, 1388
+105110, 104390, 104970, 1525
+105130, 104830, 104930, 1662
+105290, 104810, 105170, 1199
+105540, 105070, 105400, 1336
+105880, 105280, 105720, 1473</textarea></label>
+<p class="d">Separate values with commas, semicolons, tabs or spaces. For spreadsheet or exchange data, include a header such as <code>Date, Open, High, Low, Close, Volume</code>, using a single timestamp or date without spaces. Volume is required and must be on the same unit for every bar.</p>
+<div class="noprint">
+  <button type="button" onclick="calc()">Calculate Chaikin Money Flow</button>
+  <button type="button" class="sec" onclick="loadSample()">Load sample data</button>
+  <button type="button" class="sec" onclick="document.getElementById('data').value='';calc()">Clear</button>
+</div>
+<div id="out" class="out" aria-live="polite"></div>
+</div>
+
+<h2>How Chaikin Money Flow works</h2>
+<p>Created by Marc Chaikin, <b>Chaikin Money Flow</b> measures buying and selling pressure from where price closes within each bar's range, as described in <a href="https://www.tradingview.com/support/solutions/43000501974-chaikin-money-flow-cmf/" rel="noopener">TradingView's Chaikin Money Flow guide</a>:</p>
+<p><code>Money flow multiplier = [(Close − Low) − (High − Close)] / (High − Low)</code><br>
+<code>Money flow volume = money flow multiplier × volume</code><br>
+<code>CMF = sum of money flow volume / sum of volume</code></p>
+<p>Each sum covers the chosen number of bars. For example, a bar with a high of 108, a low of 102 and a close of 107 has a multiplier of ((5) − (1)) / 6 = 0.667. With a volume of 1,200, its money flow volume is 800. If the whole window contained only this bar, CMF would be 0.667.</p>
+<ul>
+  <li><b>CMF above zero:</b> closes tend to be in the upper half of each bar's range, suggesting buying pressure.</li>
+  <li><b>CMF below zero:</b> closes tend to be in the lower half, suggesting selling pressure.</li>
+  <li><b>Zero-line crosses:</b> a cross can signal a change in pressure, but brief crosses can be false signals.</li>
+  <li><b>Signal threshold:</b> TradingView notes that instead of the zero line, a trader may use two separate lines such as +0.05 and −0.05. This calculator labels readings inside those limits as weak. Set the threshold to 0 to treat every nonzero reading as buying or selling pressure.</li>
+</ul>
+<p>If a bar's high equals its low, its multiplier cannot be divided, so this calculator treats its money flow volume as zero. If the total volume in a window is zero, CMF is undefined. CMF ignores price gaps between bars, because it only looks at each bar on its own. Use closed candles, because the current candle's values can still change, and combine CMF with other indicators.</p>
+<p class="d">Educational tool only, not financial advice. Chaikin Money Flow is built from past prices and volume; a reading or a cross does not predict where the price goes next. Trading crypto, stocks, futures and forex carries a high risk of loss.</p>
+
+<h2>Related tools</h2>
+<p>Compare volume-weighted momentum with the <a href="money-flow-index-calculator.html">Money Flow Index calculator</a>, track cumulative volume with the <a href="on-balance-volume-calculator.html">On-Balance Volume calculator</a>, find the average traded price with the <a href="vwap-calculator.html">VWAP calculator</a>, check momentum with the <a href="rsi-calculator.html">RSI calculator</a> and <a href="macd-calculator.html">MACD calculator</a>, and compare upward and downward price movement with the <a href="vortex-indicator-calculator.html">Vortex Indicator calculator</a>.</p>
+
+<div class="cta" style="background:#f3f0ff;border-left-color:#5b4bdb"><h3 style="margin-top:0">Chart it properly</h3><p>Trade and chart with TradingView, the platform most traders already use. Plans start free, and our link gets you $15 off your next plan.</p><p><a href="https://www.tradingview.com/?aff_id=1173614" rel="nofollow sponsored noopener" target="_blank"><b>Try TradingView</b></a></p><p class="d">Affiliate link: we may earn a commission at no extra cost to you.</p></div>
+<div class="cta">Log every trade and see what your mistakes really cost (moved stops, revenge trades, oversizing) by setup and by month: <a href="https://payhip.com/b/w47cS" rel="noopener"><b>Trading Journal &amp; Mistake Cost Tracker</b> ($12)</a>, Excel and Google Sheets plus a printable PDF.</div>
+
+<h2>FAQ</h2>
+<h3>How is Chaikin Money Flow calculated?</h3>
+<p>For each bar, the money flow multiplier is ((Close − Low) − (High − Close)) / (High − Low). Multiply that by the bar's volume to get money flow volume. CMF is the sum of money flow volume divided by the sum of volume over the chosen length. CMF ranges from −1 to +1.</p>
+<h3>What is the best Chaikin Money Flow length?</h3>
+<p>TradingView says any look-back period can be used, but the most popular settings are 20 or 21 bars. A shorter length reacts faster and gives more false signals, while a longer length is smoother.</p>
+<h3>What does a Chaikin Money Flow zero-line cross mean?</h3>
+<p>A move from below zero to above zero is commonly read as a possible bullish reversal, and a move from above zero to below zero as a possible bearish reversal. Brief crosses can be false signals. Some traders use two thresholds instead, such as +0.05 and −0.05.</p>
+<h3>How is Chaikin Money Flow different from the Money Flow Index?</h3>
+<p>Chaikin Money Flow uses where each bar closes within its high-low range, weighted by volume, and ranges from −1 to +1. The Money Flow Index uses changes in typical price between bars and ranges from 0 to 100.</p>
+</main>
+<footer><p class="d">Free calculators and printables, no sign-up. Educational only, not financial, tax or legal advice. Some links go to our own paid templates, which help keep the free tools free. Some links are affiliate links (marked where they appear); we may earn a commission at no extra cost to you.</p><p class="d"><a href="shop.html">All templates</a> · <a href="index.html">All free guides</a> · <a href="free-budget-widgets.html">Free calculator widgets for your site</a> · © 2026 Crypto Money Tools</p></footer>
+<script>function fmt(x, d = 3) {
+  if (x === null || !isFinite(x)) return '—';
+  const v = Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x;
+  return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtP(x) {
+  if (x === null || !isFinite(x)) return '—';
+  const abs = Math.abs(x);
+  const dec = abs >= 1000 ? 2 : abs >= 1 ? 4 : 8;
+  return x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function signed(x) {
+  if (x === null || !isFinite(x)) return '—';
+  const s = fmt(Math.abs(x));
+  return (s === fmt(0) ? '' : x > 0 ? '+' : '−') + s;
+}
+function parseBars(text) {
+  const bars = [];
+  const lines = text.split(/\r?\n/);
+  const re = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+  const aliases = {date:'date',time:'date',timestamp:'date',datetime:'date',open:'o',o:'o',high:'h',h:'h',low:'l',l:'l',close:'c',c:'c',volume:'v',vol:'v',v:'v'};
+  const names = {date:'Date',o:'Open',h:'High',l:'Low',c:'Close',v:'Volume'};
+  let header = null;
+  let width = null;
+  let first = true;
+  for (let j = 0; j < lines.length; j++) {
+    const line = lines[j].trim();
+    if (!line || line.startsWith('#')) continue;
+    const parts = line.split(/[,;\t\s]+/);
+    const fail = msg => { throw new Error('Line ' + (j + 1) + ': ' + msg); };
+    if (first) {
+      first = false;
+      if (/^[a-z]/i.test(line) && !re.test(parts[0])) {
+        const h = parts.map(p => Object.prototype.hasOwnProperty.call(aliases,p.toLowerCase()) ? aliases[p.toLowerCase()] : null);
+        const core = h.filter(c => c !== 'date' && c !== 'v').join('');
+        if (h.includes(null) || new Set(h).size !== h.length || (core !== 'hlc' && core !== 'ohlc') ||
+            (h.includes('date') && h[0] !== 'date') || !h.includes('v') || h[h.length - 1] !== 'v') {
+          fail('use the header High, Low, Close, Volume or Open, High, Low, Close, Volume, with an optional leading Date.');
+        }
+        header = h;
+        continue;
+      }
+    }
+    let cols;
+    if (header) cols = header;
+    else {
+      if (width === null) width = parts.length;
+      if (parts.length !== width) fail('keep the same columns on every line, or add a header row.');
+      if (width === 4) cols = ['h','l','c','v'];
+      else if (width === 5) cols = ['o','h','l','c','v'];
+      else fail('use High, Low, Close, Volume or Open, High, Low, Close, Volume. Add a header row if your data includes Date.');
+    }
+    if (parts.length !== cols.length) fail('expected ' + cols.length + ' values (' + cols.map(c => names[c]).join(', ') + ').');
+    const b = {};
+    for (let k = 0; k < cols.length; k++) {
+      const c = cols[k];
+      if (c === 'date') continue;
+      if (c === 'v') {
+        if (!re.test(parts[k]) || !isFinite(Number(parts[k])) || Number(parts[k]) > 1e100) fail('Volume must be zero or a positive number up to 1e100, without thousands separators.');
+        b.v = Number(parts[k]);
+        continue;
+      }
+      const v = Number(parts[k]);
+      if (!re.test(parts[k]) || !isFinite(v) || v <= 0 || v > 1e100) fail('enter positive prices only, without thousands separators.');
+      b[c] = v;
+    }
+    if (b.h < b.l) fail('High cannot be lower than Low.');
+    if (b.c > b.h || b.c < b.l || (b.o !== undefined && (b.o > b.h || b.o < b.l))) fail('Open and Close must be between Low and High.');
+    bars.push({h:b.h,l:b.l,c:b.c,v:b.v});
+  }
+  if (bars.length > 10000) throw new Error('Enter no more than 10,000 bars.');
+  return bars;
+}
+function compute(bars, n) {
+  const mfm = bars.map(b => b.h === b.l ? 0 : ((b.c - b.l) - (b.h - b.c)) / (b.h - b.l));
+  return bars.map((_, i) => {
+    if (i < n - 1) return null;
+    let mfv = 0, vol = 0;
+    for (let k = i - n + 1; k <= i; k++) {
+      mfv += mfm[k] * bars[k].v;
+      vol += bars[k].v;
+    }
+    const cmf = vol === 0 ? null : Math.max(-1, Math.min(1, mfv / vol));
+    return {cmf,diff:cmf,sumMFV:mfv,sumVol:vol};
+  });
+}
+function side(x) {
+  if (x === null || !isFinite(x) || Math.abs(x) < 1e-12) return 0;
+  return x > 0 ? 1 : -1;
+}
+function crossAt(rows, i) {
+  if (i < 1 || !rows[i]) return null;
+  const now = side(rows[i].diff);
+  if (now === 0) return null;
+  for (let k = i - 1; k >= 0; k--) {
+    if (!rows[k] || rows[k].diff === null) return null;
+    const before = side(rows[k].diff);
+    if (before !== 0) {
+      if (before < 0 && now > 0) return 'bullish';
+      if (before > 0 && now < 0) return 'bearish';
+      return null;
+    }
+  }
+  return null;
+}
+function preset(n, threshold) {
+  document.getElementById('len').value = n;
+  document.getElementById('threshold').value = threshold;
+  calc();
+}
+function loadSample() {
+  document.getElementById('data').value = document.getElementById('data').defaultValue;
+  calc();
+}
+function chart(rows, threshold) {
+  const start = Math.max(0, rows.length - 120);
+  const shown = rows.map((r,i) => ({r,i})).filter(x => x.i >= start && x.r && x.r.cmf !== null);
+  if (!shown.length) return '';
+  let max = Math.max(0.1,threshold);
+  for (const {r} of shown) max = Math.max(max,Math.abs(r.cmf));
+  max = Math.min(1,Math.ceil(max * 10 - 1e-9) / 10);
+  const W=720,H=220,L=45,R=12,T=12,B=30;
+  const end=rows.length-1;
+  const X=i => end === start ? (L+W-R)/2 : L+(i-start)*(W-L-R)/(end-start);
+  const Y=v => T+(1-(v+max)/(2*max))*(H-T-B);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chaikin Money Flow chart: positive values green, negative values red" style="width:100%;height:auto;background:#fff;border:1px solid #dde3ea;margin-top:10px">';
+  for (const v of [-max,0,max]) {
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(2)+'" y2="'+Y(v).toFixed(2)+'" stroke="'+(v===0?'#98a2b3':'#dde3ea')+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(2)+'" text-anchor="end" font-size="12" fill="#667">'+v.toFixed(1).replace('-','−')+'</text>';
+  }
+  if(threshold>0 && threshold<max){
+    for(const v of [-threshold,threshold]) s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(2)+'" y2="'+Y(v).toFixed(2)+'" stroke="#98a2b3" stroke-dasharray="4 4"/>';
+  }
+  let path='', pen=false, prev=null;
+  for(let i=start;i<=end;i++){
+    const r=rows[i];
+    if(!r || r.cmf===null){pen=false;prev=null;continue;}
+    path+=(pen?' L':' M')+X(i).toFixed(2)+' '+Y(r.cmf).toFixed(2);
+    pen=true;
+  }
+  const clip='cmfclip';
+  s+='<defs><clipPath id="'+clip+'up"><rect x="0" y="0" width="'+W+'" height="'+Y(0).toFixed(2)+'"/></clipPath><clipPath id="'+clip+'dn"><rect x="0" y="'+Y(0).toFixed(2)+'" width="'+W+'" height="'+(H-Y(0)).toFixed(2)+'"/></clipPath></defs>';
+  s+='<path d="'+path.trim()+'" fill="none" stroke="#0b6e4f" stroke-width="2.5" clip-path="url(#'+clip+'up)"/><path d="'+path.trim()+'" fill="none" stroke="#b42318" stroke-width="2.5" clip-path="url(#'+clip+'dn)"/>';
+  if(shown.length===1){const x=shown[0];s+='<circle cx="'+X(x.i).toFixed(2)+'" cy="'+Y(x.r.cmf).toFixed(2)+'" r="4" fill="'+(x.r.cmf<0?'#b42318':'#0b6e4f')+'"/>';}
+  s+='<text x="'+L+'" y="'+(H-8)+'" font-size="12" fill="#667">Bar '+(shown[0].i+1)+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" font-size="12" fill="#667">Bar '+(end+1)+'</text></svg>';
+  return s+'<p class="d" style="margin:4px 0"><span style="color:#0b6e4f"><b>Positive CMF</b> green</span> &nbsp; <span style="color:#b42318"><b>Negative CMF</b> red</span>'+(threshold>0?' &nbsp; Dashed lines: ±'+fmt(threshold,2)+' threshold':'')+'</p>';
+}
+function fmtV(x) {
+  if (x === null || !isFinite(x)) return '—';
+  return x.toLocaleString('en-US',{maximumFractionDigits:Math.abs(x)>0 && Math.abs(x)<1?8:2}).replace('-','−');
+}
+function calc() {
+  const out = document.getElementById('out');
+  try {
+    const rawN=String(document.getElementById('len').value).trim();
+    const n=Number(rawN);
+    if(!/^\d+$/.test(rawN)||n<2||n>200) throw new Error('CMF length must be a whole number from 2 to 200.');
+    const rawT=String(document.getElementById('threshold').value).trim();
+    const threshold=Number(rawT);
+    if(rawT===''||!isFinite(threshold)||threshold<0||threshold>1) throw new Error('Signal threshold must be a number from 0 to 1.');
+    const order=document.getElementById('order').value;
+    const bars=parseBars(document.getElementById('data').value);
+    if(order==='newest') bars.reverse();
+    if(bars.length<n) throw new Error('Enter at least '+n+' bars of High, Low, Close, Volume data (currently '+bars.length+').');
+    const rows=compute(bars,n);
+    const i=bars.length-1, r=rows[i], prev=rows[i-1];
+    let state=['Neutral: CMF is zero','mid'];
+    if(r.cmf===null) state=['Undefined: total volume in this window is zero','mid'];
+    else if(side(r.cmf)===0) state=['Neutral: CMF is zero','mid'];
+    else if(r.cmf>0 && r.cmf>=threshold) state=['Buying pressure: CMF is at or above the positive threshold','up'];
+    else if(r.cmf<0 && -r.cmf>=threshold) state=['Selling pressure: CMF is at or below the negative threshold','dn'];
+    else if(r.cmf>0) state=['Weak buying pressure: CMF below the threshold','sq'];
+    else state=['Weak selling pressure: CMF above the negative threshold','sq'];
+    let crossText='No zero-line cross in the calculated bars.';
+    for(let k=i;k>=n;k--){
+      const c=crossAt(rows,k);
+      if(c){
+        const ago=i-k;
+        crossText=(c==='bullish'?'Bullish: CMF crossed above zero':'Bearish: CMF crossed below zero')+' on bar '+(k+1)+' ('+(ago===0?'latest bar':ago+' bar'+(ago===1?'':'s')+' ago')+').';
+        break;
+      }
+    }
+    let range=0;
+    for(let k=i-n+1;k<=i;k++) range+=bars[k].h-bars[k].l;
+    range/=n;
+    const avgVol=r.sumVol/n;
+    const last=bars[i];
+    let scen='';
+    if(avgVol>0 && range>0){
+      const high=last.c+range/2, low=last.c-range/2>0?last.c-range/2:last.c/2;
+      const scenarios=[
+        ['Close at high',{h:high,l:low,c:high,v:avgVol}],
+        ['Close at low',{h:high,l:low,c:low,v:avgVol}],
+        ['High-volume close at high',{h:high,l:low,c:high,v:avgVol*2}],
+        ['High-volume close at low',{h:high,l:low,c:low,v:avgVol*2}]
+      ];
+      for(const [name,b] of scenarios){
+        const x=compute(bars.slice(-(n-1)).concat([b]),n);
+        const z=x[x.length-1];
+        scen+='<tr><td>'+name+'</td><td>'+fmtP(b.c)+'</td><td>'+fmtV(b.v)+'</td><td><b>'+signed(z.cmf)+'</b></td></tr>';
+      }
+    }
+    let table='';
+    for(let k=Math.max(0,bars.length-12);k<bars.length;k++){
+      const x=rows[k],b=bars[k],c=crossAt(rows,k);
+      const m=b.h===b.l?0:((b.c-b.l)-(b.h-b.c))/(b.h-b.l);
+      const sig=!x?'Warm-up':x.cmf===null?'Undefined':c==='bullish'?'<span class="pill up">Bullish cross</span>':c==='bearish'?'<span class="pill dn">Bearish cross</span>':'—';
+      table+='<tr><td>'+(k+1)+'</td><td>'+fmtP(b.c)+'</td><td>'+fmtV(b.v)+'</td><td>'+signed(m)+'</td><td>'+fmtV(m*b.v)+'</td><td><b>'+(x?signed(x.cmf):'—')+'</b></td><td>'+sig+'</td></tr>';
+    }
+    out.innerHTML=
+      '<div>CMF('+n+'): <span class="big">'+signed(r.cmf)+'</span></div>'+
+      '<p class="d" style="margin:6px 0">Sums over the last '+n+' bars: money flow volume <b>'+fmtV(r.sumMFV)+'</b>, volume <b>'+fmtV(r.sumVol)+'</b>.'+
+      (prev?'<br>Previous bar: CMF <b>'+signed(prev.cmf)+'</b>.':'')+
+      '<br>Reading: <span class="pill '+state[1]+'">'+state[0]+'</span><br>Latest crossover: '+crossText+'</p>'+
+      chart(rows,threshold)+
+      (scen?'<div style="overflow-x:auto"><table><tr><th>Next-bar scenario</th><th>Close</th><th>Volume</th><th>CMF</th></tr>'+scen+'</table></div><p class="d">Illustrative next bars using the average bar range and average volume of the latest window, not predictions.</p>':'')+
+      '<div style="overflow-x:auto"><table><tr><th>Bar</th><th>Close</th><th>Volume</th><th>Multiplier</th><th>Money flow volume</th><th>CMF</th><th>Crossover</th></tr>'+table+'</table></div>';
+  } catch(e) {
+    out.innerHTML='<p class="d">'+e.message+'</p>';
+  }
+}
+calc();
+</script>
+<div id="tipjar" style="background:#fff8e6;border-left:4px solid #e0a800;padding:14px;margin:24px auto;max-width:760px;font-family:system-ui,sans-serif;font-size:.95em"><b>Found this free tool useful?</b> It stays free and ad-free thanks to small tips. <a href="https://ko-fi.com/cryptomoneytools" target="_blank" rel="noopener">Tip on Ko-fi</a> · <a href="https://www.paypal.com/qrcodes/p2pqrc/X2ZNBU3MBD3SC" target="_blank" rel="noopener">Tip with PayPal</a> · <a href="solana:Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp?label=Crypto%20Money%20Tools&amp;message=Thanks%20for%20the%20free%20tools">Tip SOL/USDC (Solana Pay)</a><br><span style="font-size:.85em;color:#666">Solana address: <code style="word-break:break-all">Ek7L7RoMMsXmoogSb9uNwxWbrTBbjmQX8TspeELB6AEp</code> (Solana network only)</span></div></body></html>
